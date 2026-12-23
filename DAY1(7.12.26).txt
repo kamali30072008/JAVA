@@ -1,0 +1,158 @@
+swapping three variable 
+#include <stdio.h>
+
+int main() {
+    int a;
+    int b;
+    int c;
+    printf("enter the value a,b,c:");
+    scanf("%d %d %d",&a,&b,&c);
+    a=b;
+    b=c-a;
+    c=a+b;
+    
+
+    printf("after swapping:%d %d %d",a,b,c);
+    return 0;
+}
+
+-------------------------------------------------------------------------------
+
+swapping the two variable 
+
+#include <stdio.h>
+
+int main() {
+    int a;
+    int b;
+    
+    printf("enter the value a,b,:");
+    scanf("%d %d ",&a,&b);
+    a=a+b;
+    b=a-b;
+    a=a-b;
+    printf("after swapping:%d %d",a,b);
+    return 0;
+}
+
+-------------------------------------------------------------------------------
+INCREMENT AND DECREMENT
+
+class Main {
+    public static void main(String[] args) {
+        int a=5;
+        int b;
+        System.out.println("a is:" +a);
+        b=a++;
+        System.out.println("a is:" +a);
+        System.out.println("b is:" +b);
+        b=++a;
+        System.out.println("a is :" +a);
+        System.out.println("b is :" +b);
+        b=a--;
+        System.out.println("a is :" +a);
+        System.out.println("b is :" +b);
+        b=--a;
+        System.out.println("a is :" +a);
+        System.out.println("b is :" +b);
+
+        System.out.println("Try clicking the Run button.");
+    }
+}
+-------------------------------------------------------------------------------
+EXAMPLE 2 (AREA)
+
+import java.util.Scanner;
+class Main {
+    public static void main(String[] args) {
+        Scanner sc=new Scanner(System.in);
+        System.out.print("enter radius:");
+        int r=sc.nextInt();
+        float pi=3.144f;
+        float area=pi*r*r;
+        System.out.println("Try clicking the Run button.");
+    }
+}
+-----------------------------------------------------------------------------
+TEMPERATURE
+
+class Solution {
+    public double[] convertTemperature(double Celsius) {
+    double  Kelvin = Celsius + 273.15;
+    double  Fahrenheit = Celsius * 1.80 + 32.00 ;
+    return new double[]{Kelvin ,Fahrenheit}   
+    }
+}
+-------------------------------------------------------------------------------
+BITWISE OPERTION 
+
+import java.util.Scanner;
+class Main {
+    public static void main(String[] args) {
+        int a=60;/*00111100*/
+        int b=13;/*00001101*/
+        int c;
+        c=a&b;
+        System.out.print("ans is :" +c);
+    }
+}
+--------------------------------------------------
+import java.util.Scanner;
+class Main {
+    public static void main(String[] args) {
+        int a=60;/*00111100*/
+        int b=13;/*00001101*/
+        int c;
+        c=a|b;
+        System.out.print("ans is :" +c);
+    }
+}
+-------------------------------------------------
+import java.util.Scanner;
+class Main {
+    public static void main(String[] args) {
+        int a=60;/*00111100*/
+        int b=13;/*00001101*/
+        int c;
+        c=a^b;
+        System.out.print("ans is :" +c);
+    }
+}
+------------------------------------------------
+import java.util.Scanner;
+class Main {
+    public static void main(String[] args) {
+        int a=60;/*00111100*/
+        int b=13;/*00001101*/
+        int c;
+        c=~a;
+        System.out.print("ans is :" +c);
+    }
+}
+------------------------------------------------
+import java.util.Scanner;
+class Main {
+    public static void main(String[] args) {
+        int a=60;/*00111100*/
+        int b=13;/*00001101*/
+        int c;
+        c=~b;
+        System.out.print("ans is :" +c);
+    }
+}
+---------------------------------------------------------------------------------------
+POWER OF TWO 
+class Solution {
+    public boolean isPowerOfTwo(int n) {
+    System.out.println("Ans:"+(n&(n-1)));
+    return n>0 &&(n&(n-1))==0;    
+    }
+}
+
+
+
+
+
+
+
+
