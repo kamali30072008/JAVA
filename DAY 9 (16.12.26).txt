@@ -1,0 +1,654 @@
+DAY 9 (16.12.26)
+#############################################
+933 LEEDCODE NUMBER OF RECENT CALLS
+
+class RecentCounter
+{
+    Queue<Integer>q;
+    public RecentCounter()
+    {
+        q=new LinkedList<>();
+        
+    }
+    public int ping(int t)
+    {
+        q.add(t);
+        while(q.peek()<t-3000)
+        {
+            q.poll();
+        }
+        return q.size();
+    }
+}
+----------------------------------------------------------------------------------------------------------------------------
+1396 LEEDCODE DESIGN UNDERGROUND SYSTEM
+
+import java.util.*;
+
+class UndergroundSystem {
+
+    HashMap<Integer, String> start = new HashMap<>();
+    HashMap<Integer, Integer> checkTime = new HashMap<>();
+    HashMap<String, Integer> total = new HashMap<>();
+    HashMap<String, Integer> count = new HashMap<>();
+
+    public UndergroundSystem() {
+
+    }
+
+    public void checkIn(int id, String stationName, int t) {
+        start.put(id, stationName);
+        checkTime.put(id, t);
+    }
+
+    public void checkOut(int id, String stationName, int t) {
+        String route = start.get(id) + "-" + stationName;
+        int duration = t - checkTime.get(id);
+
+        total.put(route, total.getOrDefault(route, 0) + duration);
+        count.put(route, count.getOrDefault(route, 0) + 1);
+    }
+
+    public double getAverageTime(String startStation, String endStation) {
+        String route = startStation + "-" + endStation;
+
+        return (double) total.get(route) / count.get(route);
+    }
+}
+----------------------------------------------------------------------------------------------------------------------------
+EAMPLE LINKED HASHSET
+
+import java.util.*;
+class Main {
+    public static void main(String[] args) {
+        LinkedHashSet<String>name=new LinkedHashSet<>();
+        name.add("arun");
+        name.add("bala");
+        name.add("charan");
+        name.add("david");
+        System.out.println(name);
+        for(String s:name)
+            {
+                System.out.print(s+" ");
+            }
+    }
+}
+___________________________________________________________
+OUTPUT
+
+[arun, bala, charan, david]
+arun bala charan david 
+----------------------------------------------------------------------------------------------------------------------------
+EXAMPLE  
+
+import java.util.*;
+class Main {
+    public static void main(String[] args)
+    {
+        Emp e=new Emp();
+        System.out.println(e);
+        System.out.println(e.empno);
+        System.out.println(e.ename);
+        System.out.println(e);
+        System.out.println(new Emp().empno);
+        System.out.println(new Emp().ename);
+        System.out.println(new Emp());
+        System.out.println(new Emp());
+    }
+}
+class Emp
+    {
+        int empno=1001;
+        String ename="XYz";
+    }
+___________________________________________________________
+OUTPUT
+
+Emp@2a139a55
+1001
+XYz
+Emp@2a139a55
+1001
+XYz
+Emp@15db9742
+Emp@6d06d69c
+
+----------------------------------------------------------------------------------------------------------------------------
+EXAMPLE 
+
+import java.util.*;
+class Main
+{
+    public static void main(String[] args)
+    {
+        Emp e=new Emp();
+        e=new Emp();
+        e.display();
+    }
+}
+class Emp
+{
+        int empno;
+        String ename;
+    public Emp()
+    {
+        System.out.println("from default constructor");
+    }
+    public Emp(int empno,String ename)
+    {
+        this.empno=empno;
+        this.ename=ename;
+    }
+    void display()
+    {
+        System.out.println(empno);
+        System.out.println(ename);
+    }
+}
+___________________________________________________________
+OUTPUT
+
+from default constructor
+from default constructor
+0
+null
+
+----------------------------------------------------------------------------------------------------------------------------
+EXAMPLE 
+
+import java.util.*;
+class Main
+{
+    static int i=100;
+     static void meth()
+    {
+        System.out.println("i is :" + i);
+    }
+    static
+    {
+        System.out.println("Static block");
+    }
+    public static void main(String[] args)
+    {
+        meth();
+    }
+}
+
+___________________________________________________________
+OUTPUT
+
+Static block
+i is :100
+
+----------------------------------------------------------------------------------------------------------------------------
+EXAMPLE FOR  DEFAULT VALUE IN INTEGER 
+
+import java.util.*;
+class Main
+{
+    static int i;
+    public static void main(String[] args)
+    {
+        System.out.println("default i value:"+ i);
+    }
+}
+___________________________________________________________
+OUTPUT
+
+default i value:0
+----------------------------------------------------------------------------------------------------------------------------
+EXAMPLE FOR  DEFAULT VALUE IN STRING
+
+import java.util.*;
+class Main
+{
+    static String i;
+    public static void main(String[] args)
+    {
+        System.out.println("default i value:"+ i);
+    }
+}
+___________________________________________________________
+OUTPUT
+
+default i value:null
+----------------------------------------------------------------------------------------------------------------------------
+EXAMPLE FOR  DEFAULT VALUE IN BOOLEAN
+
+import java.util.*;
+class Main
+{
+    static boolean i;
+    public static void main(String[] args)
+    {
+        System.out.println("default i value:"+ i);
+    }
+}
+___________________________________________________________
+OUTPUT
+
+default i value:false
+----------------------------------------------------------------------------------------------------------------------------
+EXAMPLE 
+
+import java.util.*;
+class Main
+{
+    public static void main(String[] args)
+    {
+        Emp e=new Emp();
+    }
+}
+class Emp
+{
+    public Emp()
+    {
+    this(1001,"ABC");
+    System.out.println("from default constructor");
+    }
+    public Emp(int eno,String ename)
+    {
+        this(200000);
+        System.out.println("Emp no:" + eno);
+        System.out.println("Emp name :" + ename);
+    }
+    public Emp(int sal)
+    {
+        System.out.println("Salary:" + sal);
+    }
+}
+
+___________________________________________________________
+OUTPUT
+
+Salary:200000
+Emp no:1001
+Emp name :ABC
+from default constructor
+----------------------------------------------------------------------------------------------------------------------------
+EXAMPLE FOR ATM
+
+import java.util.*;
+class AtmConstructor
+{
+    static ATM d;
+    static int n,P=0;
+    static void options()
+    {
+        System.out.println("\n\t Select One Option : \n\t 1. Deposit \n\t 2. Withdraw  \n\t 3. Balance \n\t 4. Quit");
+        Scanner sc=new Scanner(System.in);
+        n=sc.nextInt();
+        if(n==1)
+        {
+            System.out.print("\nEnter Amount to Deposit  :  ");
+            P=sc.nextInt();
+            d=new ATM(P,'D');
+            options();
+        }
+        else if(n==2)
+        {
+            System.out.print("\nEnter Amount to Withdraw : ");
+            P=sc.nextInt();
+            d =new ATM(P,'W');
+            options();
+        }
+        else if(n==3)
+        {
+            d=new ATM('B');
+            options();
+        }
+        else if(n==4)
+        {
+            System.exit(0);
+        }
+    }
+    public static void main(String args[])
+    {
+        ATM d;
+        Scanner sc=new Scanner(System.in);
+        d=new ATM();
+        System.out.print("\nEnter Principle Amount  : ");
+        P=sc.nextInt();
+        d=new ATM(P);
+        options();
+    }
+}
+class ATM
+{
+static int p;
+public ATM()
+    { 
+        System.out.print("Welcome Ur Name .... "); 
+    }
+    public ATM(int p)
+    { 
+
+        this.p=p; 
+    }
+    public ATM(int Amt,char T)
+    {
+        if(T=='W')
+        {
+            this.p=this.p-Amt;
+            System.out.println("You have Withdrawn : " + Amt + " Rs/-");
+        }
+        else if(T=='D')
+        {
+            this.p=this.p+Amt;
+            System.out.println("You have Deposited: " + Amt + " Rs/-");
+        }
+    }
+    public ATM(char T)
+    {
+        System.out.println("Balance Amount is : " + this.p);
+    }
+}
+
+___________________________________________________________
+OUTPUT
+
+Welcome Ur Name .... 
+Enter Principle Amount  : 500000
+
+	 Select One Option : 
+	 1. Deposit 
+	 2. Withdraw  
+	 3. Balance 
+	 4. Quit
+1
+
+Enter Amount to Deposit  :  82500
+You have Deposited: 82500 Rs/-
+
+	 Select One Option : 
+	 1. Deposit 
+	 2. Withdraw  
+	 3. Balance 
+	 4. Quit
+3
+Balance Amount is : 582500
+
+	 Select One Option : 
+	 1. Deposit 
+	 2. Withdraw  
+	 3. Balance 
+	 4. Quit
+
+2
+
+Enter Amount to Withdraw : 2500
+You have Withdrawn : 2500 Rs/-
+
+	 Select One Option : 
+	 1. Deposit 
+	 2. Withdraw  
+	 3. Balance 
+	 4. Quit
+3
+Balance Amount is : 580000
+
+	 Select One Option : 
+	 1. Deposit 
+	 2. Withdraw  
+	 3. Balance 
+	 4. Quit
+4
+
+----------------------------------------------------------------------------------------------------------------------------
+EXAMPLE FOR CHECKING BALANCE
+
+import java.util.*;
+class AtmConstructor
+{
+    static ATM d;
+    static int n,P=0;
+    static void options()
+    {
+        System.out.println("\n\t Select One Option : \n\t 1. Deposit \n\t 2. Withdraw  \n\t 3. Balance \n\t 4. Quit");
+        Scanner sc=new Scanner(System.in);
+        n=sc.nextInt();
+        if(n==1)
+        {
+            System.out.print("\nEnter Amount to Deposit  :  ");
+            P=sc.nextInt();
+            d=new ATM(P,'D');
+            options();
+        }
+        else if(n==2)
+        {
+            System.out.print("\nEnter Amount to Withdraw : ");
+            P=sc.nextInt();
+            d =new ATM(P,'W');
+            options();
+        }
+        else if(n==3)
+        {
+            d=new ATM('B');
+            options();
+        }
+        else if(n==4)
+        {
+            System.exit(0);
+        }
+    }
+    public static void main(String args[])
+    {
+        ATM d;
+        Scanner sc=new Scanner(System.in);
+        d=new ATM();
+        System.out.print("\nEnter Principle Amount  : ");
+        P=sc.nextInt();
+        d=new ATM(P);
+        options();
+    }
+}
+class ATM
+{
+static int p;
+public ATM()
+    { 
+        System.out.print("Welcome Ur Name .... "); 
+    }
+    public ATM(int p)
+    { 
+        this.p=p; 
+    }
+    public ATM(int Amt,char T)
+    {
+        if(T=='W')
+        {
+            if(p>=Amt)
+            {
+            this.p=this.p-Amt;
+            System.out.println("You have Withdrawn : " + Amt + " Rs/-");
+            }
+            else
+            {
+                System.out.println("insufficient balance");
+            }
+        }
+        else if(T=='D')
+        {
+            this.p=this.p+Amt;
+            System.out.println("You have Deposited: " + Amt + " Rs/-");
+        }
+    }
+    public ATM(char T)
+    {
+        System.out.println("Balance Amount is : " + this.p);
+    }
+}
+___________________________________________________________
+OUTPUT
+
+Welcome Ur Name .... 
+Enter Principle Amount  : 100
+
+	 Select One Option : 
+	 1. Deposit 
+	 2. Withdraw  
+	 3. Balance 
+	 4. Quit
+1
+
+Enter Amount to Deposit  :  100
+You have Deposited: 100 Rs/-
+
+	 Select One Option : 
+	 1. Deposit 
+	 2. Withdraw  
+	 3. Balance 
+	 4. Quit
+3
+Balance Amount is : 200
+
+	 Select One Option : 
+	 1. Deposit 
+	 2. Withdraw  
+	 3. Balance 
+	 4. Quit
+2
+
+Enter Amount to Withdraw : 400
+insufficient balance
+
+	 Select One Option : 
+	 1. Deposit 
+	 2. Withdraw  
+	 3. Balance 
+	 4. Quit
+3
+Balance Amount is : 200
+
+	 Select One Option : 
+	 1. Deposit 
+	 2. Withdraw  
+	 3. Balance 
+	 4. Quit
+
+----------------------------------------------------------------------------------------------------------------------------
+EXAMPLE FOR COPY CONSTRUCTOR
+
+public class Main
+{
+    public static void main(String[] args)
+    {
+        Emp e1 = new Emp("ABC", 150000); e1.showData();
+        Emp e2 = new Emp(e1); e2.showData();
+    }
+}
+class Emp
+{
+    String ename;
+    int sal;
+    public Emp(String ename, int sal) // two parameter co
+    {
+        this.ename = ename;
+        this.sal = sal;
+    }
+    public Emp(Emp obj) // constr parameter
+    {
+        ename = "Mr. " + obj.ename;
+        sal = obj.sal + 5000;
+    }
+    void showData()
+    {
+        System.out.println("Emp Name:"+ename);
+        System.out.println("Salary :"+sal);
+    }
+}
+___________________________________________________________
+OUTPUT
+
+Emp Name:ABC
+Salary :150000
+Emp Name:Mr. ABC
+Salary :155000
+
+----------------------------------------------------------------------------------------------------------------------------
+304 LEEDCODE RANGE SUM QUERY 2D
+
+class NumMatrix
+{
+    int res[][];
+    public NumMatrix(int[][] matrix) {
+        int rows=matrix.length;
+        int cols=matrix[0].length;
+        res=new int[rows+1][cols+1];
+        for(int i=1;i<=rows;i++)
+        {
+            for(int j=1;j<=cols;j++)
+            {
+                res[i][j]=matrix[i-1][j-1]+res[i-1][j]+res[i][j-1]-res[i-1][j-1];
+            }
+        }
+    }
+    public int sumRegion(int row1, int col1, int row2, int col2)
+    {
+        return res[row2+1][col2+1]-res[row1][col2+1]-res[row2+1][col1]+res[row1][col1];
+    }
+}
+
+----------------------------------------------------------------------------------------------------------------------------
+1472 LEEDCODE DESIGN BROWSER HISTORY
+
+class BrowserHistory
+{
+    ArrayList<String>history;
+    int cur;
+    public BrowserHistory(String homepage)
+    {
+        history=new ArrayList<>();
+        history.add(homepage);
+        cur=0;
+    }
+    public void visit(String url)
+    {    
+        while(history.size()>cur+1)
+        {
+            history.remove(history.size()-1);
+        }
+        history.add(url);
+        cur++;
+    }
+    public String back(int steps)
+    {
+        cur=Math.max(0,cur-steps);
+        return history.get(cur);    
+    }
+    public String forward(int steps)
+    {   
+        cur=Math.min(history.size()-1,cur+steps);
+        return history.get(cur);
+    }
+}
+----------------------------------------------------------------------------------------------------------------------------
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
