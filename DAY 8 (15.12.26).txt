@@ -1,0 +1,937 @@
+DAY 8 (15.12.26)
+########################################
+EXAMPLE
+
+import java.util.*;
+class Main
+{
+public static void main(String args[])
+{
+int nums[] = {1,1,1,2,2,3};
+Solution s=new Solution();
+int res[]=s.topKFrequent(nums,2);
+for(int r:res)
+System.out.print(r + " ");
+}
+}
+class Solution
+{
+    public int[] topKFrequent(int[] nums, int k)
+    {
+        HashMap<Integer,Integer> map=new HashMap<>();
+        for(int n:nums)
+        {
+            map.put(n,map.getOrDefault(n,0)+1);
+        }
+        List<Integer> lst=new ArrayList<>(map.keySet());
+        lst.sort((a,b)->map.get(b)-map.get(a));
+        int res[]=new int[k];
+        for(int i=0;i<k;i++)
+           res[i]=lst.get(i);
+        return res;
+    }
+
+}
+___________________________________________________________
+OUTPUT
+
+1 2
+----------------------------------------------------------------------------------------------------------------------------
+
+
+STREAM EXAMPLE
+
+import java.util.Arrays;
+class Main
+{
+    public static void main(String[] args)
+    {
+        int arr[]={10,20,30,40,50};
+        Arrays.stream(arr).forEach(System.out::println);
+    }
+}
+___________________________________________________________
+OUTPUT
+
+10
+20
+30
+40
+50
+----------------------------------------------------------------------------------------------------------------------------
+STREAM EXAMPLE
+
+import java.util.stream.IntStream;
+import java.util.Arrays;
+class Main
+{
+    public static void main(String[] args)
+    {
+        int arr[]=IntStream.range(1,50).toArray();
+        System.out.println(Arrays.toString(arr));
+    }
+}
+___________________________________________________________
+OUTPUT
+
+[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49]
+----------------------------------------------------------------------------------------------------------------------------
+EXAMPLE FOR EVEN
+
+import java.util.stream.IntStream;
+import java.util.Arrays;
+class Main
+{
+    public static void main(String[] args)
+    {
+        int arr[]=IntStream.range(1,50).toArray();
+        int res[]=Arrays.stream(arr).filter(n->n%2==0).toArray();
+        System.out.println(Arrays.toString(res));
+    }
+}
+___________________________________________________________
+OUTPUT
+
+[2, 4, 6, 8, 10, 12, 14, 16, 18, 20, 22, 24, 26, 28, 30, 32, 34, 36, 38, 40, 42, 44, 46, 48]
+----------------------------------------------------------------------------------------------------------------------------
+EXAMPLE FOR ODD
+
+import java.util.stream.IntStream;
+import java.util.Arrays;
+class Main
+{
+    public static void main(String[] args)
+    {
+        int arr[]=IntStream.range(1,50).toArray();
+        int res[]=Arrays.stream(arr).filter(n->n%2!=0).toArray();
+        System.out.println(Arrays.toString(res));
+    }
+}
+___________________________________________________________
+OUTPUT
+
+[1, 3, 5, 7, 9, 11, 13, 15, 17, 19, 21, 23, 25, 27, 29, 31, 33, 35, 37, 39, 41, 43, 45, 47, 49]
+
+----------------------------------------------------------------------------------------------------------------------------
+EXAMPLE FOR SUM  ALL THE VALUE
+
+import java.util.stream.IntStream;
+import java.util.Arrays;
+class Main
+{
+    public static void main(String[] args)
+    {
+        int arr[]=IntStream.range(1,10).toArray();
+        int sum=Arrays.stream(arr).sum();
+        System.out.println(" sum :" +sum);
+    }
+}
+___________________________________________________________
+OUTPUT
+
+ sum :45
+----------------------------------------------------------------------------------------------------------------------------
+EXAMPLE FOR SUM AND MAX
+
+import java.util.stream.IntStream;
+import java.util.Arrays;
+class Main
+{
+public static void main(String[] args)
+{
+System.out.println(" sum :" +Arrays.stream(IntStream.range(1,10).toArray()).sum());
+System.out.println(" max  :" +Arrays.stream(IntStream.range(1,50).toArray()).max().getAsInt());
+}
+}
+___________________________________________________________
+OUTPUT
+
+ sum :45
+ max  :49
+----------------------------------------------------------------------------------------------------------------------------
+GENERATE NUMBER
+
+import java.util.stream.IntStream;
+import java.util.Arrays;
+class Main
+{
+public static void main(String[] args)
+{
+int[]arr={2,3,4,5,6};
+Arrays.stream(arr).map(n->n*n).forEach(System.out::println);
+}
+}
+___________________________________________________________
+OUTPUT
+
+4
+9
+16
+25
+36
+----------------------------------------------------------------------------------------------------------------------------
+
+EXAMPLE FOR RANGE
+
+import java.util.stream.IntStream;
+import java.util.Arrays;
+class Main
+{
+public static void main(String[] args)
+{
+int[]arr={50,10,5,2,40,7};
+Arrays.stream(arr).filter(n->n >=10).forEach(System.out::println);
+}
+}
+___________________________________________________________
+OUTPUT
+
+50
+10
+40
+----------------------------------------------------------------------------------------------------------------------------
+179 LEEDCODE LARGEST NUMBES
+
+----------------------------------------------------------------------------------------------------------------------------
+347 LEEDCODE TOP K FREQUENT ELEMENTS
+
+class Solution
+{
+    public int[] topKFrequent(int[] nums, int k)
+    {
+        HashMap<Integer,Integer> map=new HashMap<>();
+        for(int n:nums)
+        {
+            map.put(n,map.getOrDefault(n,0)+1);
+        }
+        List<Integer> lst=new ArrayList<>(map.keySet());
+        lst.sort((a,b)->map.get(b)-map.get(a));
+        int res[]=new int[k];
+        for (int i=0;i<k;i++)
+ 
+            res[i]=lst.get(i);
+            return res;
+ 
+    }
+}
+----------------------------------------------------------------------------------------------------------------------------
+1365 LEEDCODE HOW MANY NUMBERS ARE SMALLER THAN THE CUURENT NUMBER
+
+class Solution {
+    public int[] smallerNumbersThanCurrent(int[] nums) {
+        int res[]=Arrays.stream(nums).map(n->(int)Arrays.stream(nums).filter(x->x<n).count()).toArray();
+        return res;
+    }
+}
+----------------------------------------------------------------------------------------------------------------------------
+1295 LEEDCODE FIND NUMBERS WITH EVEN NUMBER OF DIGIT
+
+class Solution
+{
+    public int findNumbers(int[] nums)
+    {
+        return (int)Arrays.stream(nums).filter(n->String.valueOf(n).length()%2==0).count();
+    }
+}
+----------------------------------------------------------------------------------------------------------------------------
+414 LEEDCODE THIRD MAXIMUM NUMBERS
+
+class Solution {
+    public int thirdMax(int[] nums) {
+        int[] res=Arrays.stream(nums).distinct().sorted().toArray();
+        if(res.length<3)
+        return res[res.length-1];
+        return res[res.length-3];
+    }
+}
+-----------------------------------------------------------------------------------------------------------------------------
+EXAMPLE
+
+import java.util.Scanner;
+class Main
+{
+    public static void main(String args[])
+    {
+        Emp e =new Emp();
+        e.display();
+    }
+}
+class Emp
+{
+    void display()
+    {
+        System.out.println("From method");
+    }
+}
+
+___________________________________________________________
+OUTPUT
+
+From method
+----------------------------------------------------------------------------------------------------------------------------
+EXAMPLE
+
+import java.util.Scanner;
+class Main
+{
+    public static void main(String args[])
+    {
+        Emp e =new Emp();
+        e.input(4001,2000000,"ARUL");
+        e.display();
+ 
+    }
+}
+class Emp
+{
+    int eno,sal;
+    String ename;
+    void input(int e, int s, String na)
+    {
+        eno=e;
+        sal=s;
+        ename=na;
+    }
+    void display()
+    {
+        System.out.println("Emp No : " + eno);
+        System.out.println("Emp Sal: " + sal);
+        System.out.println("Emp Name: " + ename);
+    }
+}
+
+___________________________________________________________
+OUTPUT
+
+Emp No : 4001
+Emp Sal: 2000000
+Emp Name: ARUL
+----------------------------------------------------------------------------------------------------------------------------
+EXAMPLE FOR STREAM
+
+import java.util.Scanner;
+class Main
+{
+    public static void main(String args[])
+    {
+        Scanner sc=new Scanner(System.in);
+        System.out.print("Enter No:");
+        int no=sc.nextInt();
+        sc.nextLine();
+        Emp e []=new Emp[no];
+        for (int i=0;i<no;i++)
+            {
+                 System.out.print("Enter Name:");
+                 String  na=sc.nextLine();
+                 System.out.print("Enter Regno:");
+                 int r=sc.nextInt();
+                 System.out.print("Enter Salary:");
+                 int s=sc.nextInt();
+                e[i]=new Emp();
+                e[i].input(r,s,na);
+                sc.nextLine();
+            }
+        for (int i=0;i<no;i++)
+            e[i].display();
+    }
+}
+class Emp
+{
+    int eno,sal;
+    String ename;
+    void input(int e, int s, String na)
+    {
+        eno=e;
+        sal=s;
+        ename=na;
+    }
+    void display()
+    {
+        System.out.println("Emp No : " + eno);
+        System.out.println("Emp Sal: " + sal);
+        System.out.println("Emp Name: " + ename);
+    }
+}
+
+___________________________________________________________
+OUTPUT
+
+Enter No:2
+Enter Name:kamali
+Enter Regno:47
+Enter Salary:250000
+Enter Name:shalini
+Enter Regno:96
+Enter Salary:260000
+Emp No : 47
+Emp Sal: 250000
+Emp Name: kamali
+Emp No : 96
+Emp Sal: 260000
+Emp Name: shalini
+
+----------------------------------------------------------------------------------------------------------------------------
+Files\Java\jdk1.8.0_201\src.zip\java\util\stream
+
+https://tinyurl.com/lmansys
+  username : Register no.
+Password : Ngp@2026
+----------------------------------------------------------------------------------------------------------------------------
+question no 1
+
+An e-commerce company maintains a daily order-processing log. Each order record contains three fields separated by the pipe (|) delimiter:
+
+OrderID|ProcessingTime|Status
+The status is one of COMPLETED, PENDING or CANCELLED. The operations team needs a summary of successfully completed orders.
+
+Your task is to count completed orders, calculate their total processing time, and display their IDs in their original input order.
+
+Use String parsing/tokenization to extract the fields and use StringBuilder to construct the final list of completed order IDs. Do not use HashMap or Set.
+
+Input Format
+
+The first line contains integer N, the number of order records.
+The next N lines each contain a record in the format OrderID|ProcessingTime|Status.
+Output Format
+
+Print three lines: the number of completed orders; the total processing time of completed orders; and the comma-separated IDs of completed orders. If none are completed, print NONE on the third line.
+
+Constraints
+
+1 ≤ N ≤ 10000
+Order IDs contain uppercase English letters and digits.
+Processing time is a positive integer.
+Status is COMPLETED, PENDING or CANCELLED.
+All records follow the specified format.
+Sample Test Case 1
+
+Input:
+5
+ORD101|12|COMPLETED
+ORD102|8|PENDING
+ORD103|15|COMPLETED
+ORD104|5|CANCELLED
+ORD105|10|COMPLETED
+
+Output:
+3
+37
+ORD101,ORD103,ORD105
+Explanation: ORD101, ORD103 and ORD105 are completed. Their processing times total 12 + 15 + 10 = 37.
+
+Sample Test Case 2
+
+Input:
+4
+ORD201|10|PENDING
+ORD202|15|CANCELLED
+ORD203|20|PENDING
+ORD204|5|CANCELLED
+
+Output:
+0
+0
+NONE
+Explanation: No order has COMPLETED status.
+
+📄
+Sample Test Cases
+
+Input:
+5
+ORD101|12|COMPLETED
+ORD102|8|PENDING
+ORD103|15|COMPLETED
+ORD104|5|CANCELLED
+ORD105|10|COMPLETED
+Expected Output:
+3
+37
+ORD101,ORD103,ORD105
+Input:
+4
+ORD201|10|PENDING
+ORD202|15|CANCELLED
+ORD203|20|PENDING
+ORD204|5|CANCELLED
+Expected Output:
+0
+0
+NONE
+
+_______________________________________________
+ANSWER
+
+import java.util.Scanner;
+public class Main
+{
+    public static void main(String[] args)
+    {
+        Scanner sc = new Scanner(System.in);
+        int n = sc.nextInt();
+        int count = 0;
+        int totalTime = 0;
+        StringBuilder ids = new StringBuilder();
+        for (int i = 0; i < n; i++)
+        {
+            String s = sc.next();
+            int p1 = s.indexOf('|');
+            int p2 = s.lastIndexOf('|');
+            String id = s.substring(0, p1);
+            int time = Integer.parseInt(s.substring(p1 + 1, p2));
+            String status = s.substring(p2 + 1);
+            if (status.equals("COMPLETED"))
+            {
+                count++;
+                totalTime += time;
+                ids.append(id).append(",");
+            }
+        }
+        System.out.println(count);
+        System.out.println(totalTime);
+        if (count == 0)
+        {
+            System.out.println("NONE");
+        }
+        else
+        {
+            ids.deleteCharAt(ids.length() - 1);
+            System.out.println(ids);
+        }
+    }
+}
+
+----------------------------------------------------------------------------------------------------------------------------
+question no 2
+
+A telecommunications company operates a centralized IT support centre that receives incident reports from multiple departments. Every incident has an incident ID, a priority level and an arrival sequence.
+
+Priority levels are:
+
+5 – Critical
+4 – High
+3 – Medium
+2 – Low
+1 – Informational
+Determine the order in which incidents must be processed using these rules:
+
+Higher-priority incidents are processed first.
+If two incidents have the same priority, the incident received earlier is processed first.
+Each incident is processed exactly once.
+Use Java PriorityQueue and a custom Comparator. Do not sort the input array directly. Preserve arrival order when priorities are equal.
+
+Input Format
+
+The first line contains integer N, the number of incidents.
+The next N lines each contain an IncidentID and Priority separated by whitespace.
+Output Format
+
+Print the incident IDs in processing order, separated by single spaces.
+
+Constraints
+
+1 ≤ N ≤ 100000
+1 ≤ Priority ≤ 5
+Incident IDs contain uppercase English letters and digits.
+All incident IDs are unique.
+Sample Test Case 1
+
+Input:
+6
+INC101 2
+INC102 5
+INC103 3
+INC104 5
+INC105 1
+INC106 3
+
+Output:
+INC102 INC104 INC103 INC106 INC101 INC105
+Explanation: Higher priorities are processed first. For equal priorities, earlier arrival order is preserved.
+
+Sample Test Case 2
+
+Input:
+5
+T101 1
+T102 2
+T103 3
+T104 4
+T105 5
+
+Output:
+T105 T104 T103 T102 T101
+Explanation: All priorities differ, so incidents are processed in descending priority order.
+
+📄
+Sample Test Cases
+
+Input:
+6
+INC101 2
+INC102 5
+INC103 3
+INC104 5
+INC105 1
+INC106 3
+Expected Output:
+INC102 INC104 INC103 INC106 INC101 INC105
+Input:
+5
+T101 1
+T102 2
+T103 3
+T104 4
+T105 5
+Expected Output:
+T105 T104 T103 T102 T101
+_____________________________________________________
+ANSWER
+
+import java.util.*;
+public class Main
+{
+    public static void main(String[] args)
+    {
+        Scanner sc = new Scanner(System.in);
+        int n = sc.nextInt();
+        PriorityQueue<String[]> pq = new PriorityQueue<>((a, b) -> a[1].equals(b[1])? Integer.parseInt(a[2]) - Integer.parseInt(b[2]): b[1].compareTo(a[1]));
+        for (int i = 0; i < n; i++)
+        {
+            pq.add(new String[]{sc.next(), sc.next(), String.valueOf(i)});
+        }
+        while (!pq.isEmpty())
+        {
+            System.out.print(pq.poll()[0] + (pq.isEmpty() ? "" : " "));
+        }
+    }
+}
+
+
+----------------------------------------------------------------------------------------------------------------------------
+ question no 3
+
+An IT company processes employee overtime records at the end of every month. The payroll department receives overtime hours from multiple employees. Some records may contain invalid values due to manual data-entry errors.
+
+Process each record using these rules:
+
+Overtime hours must be a valid integer.
+Accepted overtime hours must be between 0 and 16 inclusive.
+Non-numeric values must be rejected.
+Numeric values outside the permitted range must also be rejected.
+Read N employee overtime records as strings. Calculate the number of accepted records, the number of rejected records, and the total overtime hours from accepted records.
+
+Use Integer wrapper-class conversion, handle invalid numeric conversions using exception handling, and create and handle a custom exception for values outside the permitted range.
+
+Input Format
+
+The first line contains integer N, the number of employee records.
+The next N lines each contain one overtime value as a string.
+Output Format
+
+Print three space-separated integers: accepted records, rejected records, and total accepted overtime hours.
+
+Constraints
+
+1 ≤ N ≤ 10000
+Each input record contains at most 20 characters.
+Valid overtime hours are between 0 and 16 inclusive.
+Sample Test Case 1
+
+Input:
+6
+8
+12
+abc
+18
+0
+-3
+
+Output:
+3 3 20
+Explanation: 8, 12 and 0 are accepted. The values abc, 18 and -3 are rejected. The accepted total is 20.
+
+Sample Test Case 2
+
+Input:
+5
+16
+15
+six
+10
+25
+
+Output:
+3 2 41
+Explanation: 16, 15 and 10 are accepted. six is non-numeric and 25 is outside the permitted range. The accepted total is 41.
+
+📄
+Sample Test Cases
+
+Input:
+6
+8
+12
+abc
+18
+0
+-3
+Expected Output:
+3 3 20
+Input:
+5
+16
+15
+six
+10
+25
+Expected Output:
+3 2 41
+_________________________________________________
+ANSWER
+
+import java.util.Scanner;
+class RangeException extends Exception {}
+public class Main
+{
+    public static void main(String[] args)
+    {
+        Scanner sc = new Scanner(System.in);
+        int n = sc.nextInt();
+        int accepted = 0, rejected = 0, total = 0;
+        for (int i = 0; i < n; i++)
+        {
+            String s = sc.next();
+            try
+            {
+                int hours = Integer.parseInt(s);
+                if (hours < 0 || hours > 16)
+                {
+                    throw new RangeException();
+                }
+                accepted++;
+                total += hours;
+            }
+            catch (Exception e)
+            {
+                rejected++;
+            }
+        }
+        System.out.println(accepted + " " + rejected + " " + total);
+    }
+}
+-----------------------------------------------------------------------------------------------------------------------------
+EXAMPLE
+
+import java.util.Scanner;
+
+class Main
+{
+public static void main(String args[])
+{
+Scanner sc=new Scanner(System.in);
+Emp e=new Emp();
+System.out.print("Enter Name :");
+String na=sc.nextLine();
+System.out.print("Enter Regno :");
+int r=sc.nextInt();
+System.out.print("Enter Salary :");
+int s=sc.nextInt();
+e.input(r,s,na);
+e.display();
+}
+}
+class Emp 
+{
+int eno,sal; 
+String ename; 
+void input(int eno,int sal,String ename)
+{
+this.eno=eno;
+this.sal=sal;
+this.ename=ename;
+} 
+void display()
+{
+System.out.println("Emp No : " + eno);
+System.out.println("Emp Sal : " + sal);
+System.out.println("Emp Name : " + ename);
+}
+} 
+___________________________________________________________
+OUTPUT
+
+Enter Name :kamali
+Enter Regno :47
+Enter Salary :200000
+Emp No : 47
+Emp Sal : 200000
+Emp Name : kamali
+
+----------------------------------------------------------------------------------------------------------------------------
+EXAMPLE FOR STUDENT RECORD
+
+import java.util.Scanner;
+
+class Main
+{
+public static void main(String args[])
+{
+Scanner sc=new Scanner(System.in);
+Emp e=new Emp();
+System.out.print("Enter Name :");
+String na=sc.nextLine();
+System.out.print("Enter department :");
+String d=sc.nextLine();
+System.out.print("Enter Regno :");
+int r=sc.nextInt();
+System.out.print("Enter Salary :");
+int s=sc.nextInt();
+e.input(r,s,na,d);
+e.display();
+}
+}
+class Emp 
+{
+int eno,sal; 
+String ename,dempt; 
+void input(int eno,int sal,String ename,String dempt)
+{
+this.eno=eno;
+this.sal=sal;
+this.ename=ename;
+this.dempt=dempt;
+} 
+void display()
+{
+System.out.println("Emp No : " + eno);
+System.out.println("Emp department : " + dempt);
+System.out.println("Emp Sal : " + sal);
+System.out.println("Emp Name : " + ename);
+}
+} 
+
+___________________________________________________________
+OUTPUT
+
+Enter Name :kamali
+Enter department :ECE
+Enter Regno :47
+Enter Salary :200000
+Emp No : 47
+Emp department : ECE
+Emp Sal : 200000
+Emp Name : kamali
+a
+----------------------------------------------------------------------------------------------------------------------------
+
+
+1603 LEEDCODE DESIGN PARKING SYSTEM
+
+class ParkingSystem {
+    private int[] slots;
+
+    public ParkingSystem(int big, int medium, int small) {
+        this.slots = new int[]{big, medium, small};
+    }
+
+    public boolean addCar(int carType) {
+        int idx = carType - 1;
+        if (slots[idx] > 0) {
+            slots[idx]--;
+            return true;
+        }
+        return false;
+    }
+}
+
+----------------------------------------------------------------------------------------------------------------------------
+705 LEEDCODE DESIGN HASHSET
+
+class MyHashSet
+{
+    boolean[] set;
+    public MyHashSet()
+    {
+        set =new boolean[1000001];
+
+    }
+    public void add(int key)
+    {
+        set[key]=true;
+    }
+    public void remove(int key)
+    {
+        set[key]=false;
+    }
+    public boolean contains(int key)
+    {
+        return set[key];
+    }
+}
+----------------------------------------------------------------------------------------------------------------------------
+706 LEEDCODE DESIGN HASHMAP
+
+class MyHashMap
+{
+    int[] arr;
+    public MyHashMap()
+    {
+        arr=new int[10000001];
+        for(int i=0;i<arr.length;i++)
+        arr[i]=-1;
+    }    
+    public void put(int key, int value)
+    {
+        arr[key]=value;
+    }
+    public int get(int key)
+    {
+        return arr[key];
+    }   
+    public void remove(int key)
+    {
+        arr[key]=-1;
+    }
+}
+----------------------------------------------------------------------------------------------------------------------------
+303 LEEDCODE SUM RANGE QUERY
+
+class NumArray
+{
+int nums[];
+    public NumArray(int[] nums)
+    {    
+        this.nums=nums;
+    }
+    public int sumRange(int left, int right)
+    {   
+        int sum=0;  
+        for(int i=left;i<=right;i++)
+        sum=sum+nums[i];
+        return sum;
+    }
+}
+----------------------------------------------------------------------------------------------------------------------------
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
