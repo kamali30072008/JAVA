@@ -1,0 +1,652 @@
+DAY 10 (17.12.26)
+############################################
+
+EXAMPLE FOR CONCRETE CLASS
+
+import java.util.Scanner;
+class Main
+{
+    public static void main(String[] args)
+    {
+        Emp e=new Emp();
+        e.display();
+    }
+}
+class Emp
+    {
+        void display()
+        {
+             System.out.println("from method");
+        }
+    }
+___________________________________________________________
+OUTPUT
+
+from method
+----------------------------------------------------------------------------------------------------------------------------
+
+EXAMPLE FOR ABSTRACT CLASS
+
+import java.util.Scanner;
+class Main
+{
+    public static void main(String[] args)
+    {
+        Manager e=new Manager();
+        e.display();
+    }
+}
+abstract class Emp
+    {
+        void display()
+        {
+             System.out.println("from method");
+        }
+    }
+class Manager extends Emp
+    {}
+___________________________________________________________
+OUTPUT
+
+from method
+----------------------------------------------------------------------------------------------------------------------------
+EXAMPLE FOR FINAL CLASS 
+
+import java.util.Scanner;
+class Main
+{
+    public static void main(String[] args)
+    {
+        Emp e=new Emp();
+        e.display();
+    }
+}
+final class Emp
+    {
+        void display()
+        {
+             System.out.println("from method");
+        }
+    }
+___________________________________________________________
+OUTPUT
+
+from method
+----------------------------------------------------------------------------------------------------------------------------
+EXAMPLE FOR SINGLETON CLASS 
+
+import java.util.Scanner;
+public class Main
+{
+    public static void main(String[] args)
+    {
+        Emp e=Emp.getReference();
+        e.method();
+    }
+}
+class Emp
+{
+    private static Emp e=new Emp();
+    public static Emp getReference()
+    {
+        return e;
+    }
+        protected static void method()
+    {
+         System.out.println("method of singleton");
+    }
+}
+___________________________________________________________
+OUTPUT
+
+method of singleton
+----------------------------------------------------------------------------------------------------------------------------
+EXAMPLE FOR SINGLETON CLASS 
+
+import java.util.Scanner;
+public class Main
+{
+    public static void main(String[] args)
+    {
+        Emp e=Emp.getReference();
+        e.method("sales dept");
+        Emp e1=Emp.getReference();
+        e1.method("Purchase dept");
+    }
+}
+class Emp
+{
+    private static Emp e=new Emp();
+    public static Emp getReference()
+    {
+        System.out.println("reference:"+e);
+        return e;
+    }
+    public static void method(String dept)
+    {
+         System.out.println("method for singleton-dept:" +dept);
+    }
+}
+___________________________________________________________
+OUTPUT
+
+reference:Emp@255b53dc
+method for singleton-dept:sales dept
+reference:Emp@255b53dc
+method for singleton-dept:Purchase dept
+
+----------------------------------------------------------------------------------------------------------------------------
+EXAMPLE FOR ANAONYMOUS CLASS
+
+import java.util.Scanner;
+class Main
+{
+    public static void main(String[] args)
+    {
+        new Emp().method();
+    }
+}
+final class Emp
+    {
+        void method()
+        {
+             System.out.println("from anonymous class");
+        }
+    }
+___________________________________________________________
+OUTPUT
+
+from anonymous class
+----------------------------------------------------------------------------------------------------------------------------
+EXAMPLE FOR NESTED CLASS
+
+
+import java.util.Scanner;
+public class Main
+{
+    public static void main(String[] args)
+    {
+        Dept d=new Dept();
+        d.display_Stu();
+    }
+}
+class Dept
+{
+    private class Stu
+    {
+        public void print()
+        {
+            System.out.println("Student details");
+        }
+    }
+    void display_Stu()
+    {
+        Stu s=new Stu();
+            s.print();
+    }
+}
+___________________________________________________________
+OUTPUT
+
+Student details
+----------------------------------------------------------------------------------------------------------------------------
+EXAMPLE FOR STATIC CLASS
+
+import java.util.Scanner;
+class Main
+{
+    public static void main(String[] args)
+    {
+        Dept.Manager m=new Dept.Manager();
+        m.printMessage();
+        
+        Dept d=new Dept();
+        Dept.Emp e=d.new Emp();
+        e.display();
+    }
+}
+class Dept
+{
+    private static String msg="Static msg";
+    private String msg1="Non static and Static msg";
+    public static class Manager
+    {
+        public void printMessage()
+        {
+            System.out.println(msg+ "from Manager");
+        }
+    }
+    public class Emp
+    {
+        public void display()
+        {
+            System.out.println(msg +" from Emp");
+            System.out.println(msg1+" from Emp");
+        }
+    }
+}
+___________________________________________________________
+OUTPUT
+
+Static msgfrom Manager
+Static msg from Emp
+Non static and Static msg from Emp
+
+----------------------------------------------------------------------------------------------------------------------------
+
+1) Nested static class doesn’t need reference of Outer class,
+ but Non-static nested class or Inner class requires Outer class reference.
+
+2) Non-static nested class can access both static and non-static members of Outer class. 
+A static class cannot access non-static members of the Outer class. 
+It can access only static members of Outer class.
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+EXAMPLE
+
+import java.util.Scanner;
+class Main
+{
+    public static void main(String args[])
+    {
+        A a=new A();
+        a.displayA();
+    }
+}
+class A
+{
+    int def1=100;
+    private int pri1=100;
+    protected int pro1=100;
+    public int pub1=100;
+    void displayA()
+    {
+        System.out.println("Default:"+ def1);
+        System.out.println("Private:"+ pri1);
+        System.out.println("Protected:"+ pro1);
+        System.out.println("Public:"+ pub1);
+    }
+}
+___________________________________________________________
+OUTPUT
+
+Default:100
+Private:100
+Protected:100
+Public:100
+
+----------------------------------------------------------------------------------------------------------------------------
+EXAMPLE FOR PACKAGE
+
+import java.util.Scanner;
+class Main
+{
+    public static void main(String args[])
+    {
+        System.out.println("------A Class------");
+        A a=new A();
+        a.displayA();
+        System.out.println("------B Class------");
+        B b=new B();
+        b.displayB();
+        System.out.println("------C Class------");
+        C c=new C();
+        c.displayC();
+    }
+}
+class A
+{
+    int def1=100;
+    private int pri1=100;
+    protected int pro1=100;
+    public int pub1=100;
+    void displayA()
+    {
+        System.out.println("Default:"+ def1);
+        System.out.println("Private:"+ pri1);
+        System.out.println("Protected:"+ pro1);
+        System.out.println("Public:"+ pub1);
+    }
+}
+class B extends A
+{
+    void displayB()
+    {
+        System.out.println("Default:"+ def1);
+        //System.out.println("Private:"+ pri1);
+        System.out.println("Protected:"+ pro1);
+        System.out.println("Public:"+ pub1);
+    }
+}
+class C
+{
+    void displayC()
+    {
+        A obja=new A();
+        System.out.println("Default:"+ obja.def1);
+        //System.out.println("Private:"+ obja.pri1);
+        System.out.println("Protected:"+ obja.pro1);
+        System.out.println("Public:"+ obja.pub1);
+    }
+}
+___________________________________________________________
+OUTPUT
+
+------A Class------
+Default:100
+Private:100
+Protected:100
+Public:100
+------B Class------
+Default:100
+Protected:100
+Public:100
+------C Class------
+Default:100
+Protected:100
+Public:100
+
+----------------------------------------------------------------------------------------------------------------------------
+
+EXAMPLE FOR 
+
+
+class Main
+{
+    public static void main(String args[])
+    {
+        System.out.println("------A Class------");
+        A a=new A();
+        a.displayA();
+        System.out.println("------B Class------");
+        B b=new B();
+        b.displayB();
+        System.out.println("------C Class------");
+        C c=new C();
+        c.displayC();
+        System.out.println("------E Class------");
+        E e=new E();
+        e.displayE();
+        System.out.println("------F Class------");
+        F f=new F();
+        f.displayF();
+    }
+}
+class A
+{
+    int def1=100;
+    private int pri1=100;
+    protected int pro1=100;
+    public int pub1=100;
+    void displayA()
+    {
+        System.out.println("Default:"+ def1);
+        System.out.println("Private:"+ pri1);
+        System.out.println("Protected:"+ pro1);
+        System.out.println("Public:"+ pub1);
+    }
+}
+class B extends A
+{
+    void displayB()
+    {
+        System.out.println("Default:"+ def1);
+        //System.out.println("Private:"+ pri1);
+        System.out.println("Protected:"+ pro1);
+        System.out.println("Public:"+ pub1);
+    }
+}
+class C
+{
+    void displayC()
+    {
+        A obja=new A();
+        System.out.println("Default:"+ obja.def1);
+        //System.out.println("Private:"+ obja.pri1);
+        System.out.println("Protected:"+ obja.pro1);
+        System.out.println("Public:"+ obja.pub1);
+    }
+}
+class D
+{
+    int def2=100;
+    private int pri2=100;
+    protected int pro2=100;
+    public int pub2=100;
+    void displayA()
+    {
+        System.out.println("Default:"+ def2);
+        System.out.println("Private:"+ pri2);
+        System.out.println("Protected:"+ pro2);
+        System.out.println("Public:"+ pub2);
+    }
+}
+
+class E extends D
+{
+    void displayE()
+    {
+        System.out.println("Default:"+ def2);
+        //System.out.println("Private:"+ pri2);
+        //System.out.println("Protected:"+pro2);
+        System.out.println("Public:"+pub2);
+    }
+}
+class F
+{
+    void displayF()
+    {
+        D obja=new D();
+        System.out.println("Default:"+ obja.def2);
+        //System.out.println("Private:"+ obja.pri1);
+        System.out.println("Protected:"+ obja.pro2);
+        System.out.println("Public:"+ obja.pub2);
+    }
+}
+___________________________________________________________
+OUTPUT
+
+------A Class------
+Default:100
+Private:100
+Protected:100
+Public:100
+------B Class------
+Default:100
+Protected:100
+Public:100
+------C Class------
+Default:100
+Protected:100
+Public:100
+------E Class------
+Default:100
+Public:100
+------F Class------
+Default:100
+Protected:100
+Public:100
+
+----------------------------------------------------------------------------------------------------------------------------
+
+EXAMPLE FOR BIODATA
+
+import java.util.Scanner;
+
+class Main
+{
+    public static void main(String args[])
+    {
+        Student s=new Student();
+        s.setName("Rohit");
+        s.setAge(19);
+        System.out.println("Name is:" + s.getName());
+        System.out.println("Age is:" + s.getAge());
+    }
+}
+class Student
+{
+    private String name;
+    private int age;
+    public String getName()
+    {
+        return name;
+    }
+    public void setName(String name)
+    {
+        this.name=name;
+    }
+     public int getAge()
+    {
+        return age;
+    }
+    public void setAge(int age)
+    {
+        this.age=age;
+    }
+}
+___________________________________________________________
+OUTPUT
+
+Name is:Rohit
+Age is:19
+----------------------------------------------------------------------------------------------------------------------------
+1352 LEECODE PRODUCT OF THE LAST K NUMBERS
+
+class ProductOfNumbers
+{
+    ArrayList<Integer>lst;
+    public ProductOfNumbers()
+    {
+        lst=new ArrayList<>();
+        lst.add(1);   
+    }
+    
+    public void add(int num) {
+        if(num==0)
+        {
+            lst.clear();
+            lst.add(1);
+        }      
+        else
+        {
+            int last=lst.get(lst.size()-1);
+            lst.add(last*num);
+        }
+    }
+    
+    public int getProduct(int k)
+    { 
+        int n=lst.size();
+        if(k>=n)
+        {
+            return 0;
+        }  
+        return lst.get(n-1)/lst.get(n-k-1);
+    }
+}
+
+----------------------------------------------------------------------------------------------------------------------------
+3959 LEEDCODE CHECK GOOD INTEGER
+
+class Solution
+{
+    public boolean checkGoodInteger(int n)
+    {
+        int digsum=0,sqsum=0;
+        while
+        (n>0)
+        {
+            int dig=n%10;
+            digsum+=dig;
+            sqsum+=dig*dig;
+            n=n/10;
+        }       
+        return sqsum-digsum>=50;
+    }
+}
+
+----------------------------------------------------------------------------------------------------------------------------
+13 LEEDCODE ROMAN TO INTEGER
+
+class Solution
+{
+    public int romanToInt(String s)
+    {
+        HashMap<Character,Integer>map=new HashMap <>();
+        map.put('I',1);
+        map.put('V',5);
+        map.put('X',10);
+        map.put('L',50);
+        map.put('C',100);
+        map.put('D',500);
+        map.put('M',1000);
+        int res=0;
+        for(int i=0;i<s.length();i++)
+        {
+            int curr=map.get(s.charAt(i));
+            if(i+1<s.length()&& curr<map.get(s.charAt(i+1)))
+            {
+                res=res-curr;
+            }
+            else
+            {
+                res+=curr;
+            }
+        }
+        return res;
+    }
+}
+----------------------------------------------------------------------------------------------------------------------------
+EXAMPLE
+
+import java.util.Scanner;
+public class RomanNumbers
+{   
+    public static void main(String[] args) 
+    {
+        String[] romanSymbols = {"M", "CM", "D", "CD", "C", "XC", "L", "XL", "X", "IX", "V", "IV", "I"};
+        int[] digi = {1000, 900, 500, 400, 100, 90, 50, 40, 10, 9, 5, 4, 1};         
+        Scanner sc = new Scanner(System.in);
+         
+        System.out.println("Enter The Number Between 1 and 3999");
+         
+        int No = sc.nextInt();
+        int CNo = No;
+        String roman = "";
+         
+        if (No >= 1 && No <= 3999)
+        {
+            for (int i = 0; i < 13; i++) 
+            {
+                while(No >= digi[i])
+                {
+                    No = No - digi[i];                     
+                    roman = roman + romanSymbols[i];
+                }
+            }
+             
+            System.out.println("Roman Equivalent Of "+CNo+" is : "+roman);
+        }
+        else
+        {
+            System.out.println("Invalid Number");
+        }
+    }
+}
+
+----------------------------------------------------------------------------------------------------------------------------
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
