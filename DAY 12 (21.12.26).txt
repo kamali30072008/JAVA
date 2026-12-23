@@ -1,0 +1,596 @@
+DAY 12 (21.12.26)
+##############################################
+
+75 LEEDCODE SORT COLORS
+
+class Solution {
+    public void sortColors(int[] nums) {
+        int zeros = 0, ones = 0, twos = 0;
+        for (int num : nums) {
+            if (num == 0) zeros++;
+            else if (num == 1) ones++;
+            else twos++;
+        }
+        int index = 0;
+        for (int i = 0; i < zeros; i++) nums[index++] = 0;
+        for (int i = 0; i < ones; i++)  nums[index++] = 1;
+        for (int i = 0; i < twos; i++)  nums[index++] = 2;
+    }
+}
+----------------------------------------------------------------------------------------------------------------------------
+76 LEEDCODE WINDOW SUBSTRING
+
+class Solution {
+    public String minWindow(String s, String t) {
+        int[] map = new int[128];
+        for (char c : t.toCharArray()) {
+            map[c]++;
+        }
+
+        int left = 0, right = 0, start = 0;
+        int minLen = Integer.MAX_VALUE;
+        int count = t.length();
+
+        while (right < s.length()) {
+            if (map[s.charAt(right++)]-- > 0) {
+                count--;
+            }
+
+            while (count == 0) {
+                if (right - left < minLen) {
+                    minLen = right - left;
+                    start = left;
+                }
+                if (map[s.charAt(left++)]++ == 0) {
+                    count++;
+                }
+            }
+        }
+
+        return minLen == Integer.MAX_VALUE ? "" : s.substring(start, start + minLen);
+    }
+}
+----------------------------------------------------------------------------------------------------------------------------
+EXAMPLE METHOD FUNCTION
+
+class Main {
+    public static void main(String[] args) {
+        Emp e=new Emp();
+        e.display();
+        e.display("ABC");
+        e.display(1001,200000);
+    }
+}
+class Emp
+{
+    String  name;
+    int sal,regno;
+    public void display()
+    {
+        System.out.println("from default function");
+    }
+    public void display(String name)
+    {
+        this.name=name;
+    }
+    public void display(int regno,int sal)
+    {
+        this.regno=regno;
+        this.sal=sal;
+        System.out.println("reg no:"+ this.regno);
+        System.out.println("name:"+ this.name);
+        System.out.println("salary:"+this.sal);
+    }
+}
+___________________________________________________________
+OUTPUT
+
+from default function
+reg no:1001
+name:ABC
+salary:200000
+----------------------------------------------------------------------------------------------------------------------------
+EXAMPLE FOR STATIC FUNCTION
+
+class Main {
+    public static void main(String[] args) {
+        Emp.display();
+        Emp.display("XYZ");
+        Emp.display(1002,250000);
+    }
+}
+class Emp
+{
+    static String  name;
+    static int sal,regno;
+    static void display()
+    {
+        System.out.println("from default function");
+    }
+    static void display(String name)
+    {
+        Emp.name=name;
+    }
+    static void display(int regno,int sal)
+    {
+        Emp.regno=regno;
+        Emp.sal=sal;
+        System.out.println("reg no:"+ regno);
+        System.out.println("name:"+ name);
+        System.out.println("salary:"+sal);
+    }
+}
+___________________________________________________________
+OUTPUT
+
+from default function
+reg no:1002
+name:XYZ
+salary:250000
+
+----------------------------------------------------------------------------------------------------------------------------
+EXAMPLE FOR CONSTRUCTOR OVERLODING
+
+class Main {
+    public static void main(String[] args) {
+        Emp e=new Emp();
+        e=new Emp("XYZ");
+        e=new Emp(1002,250000);
+    }
+}
+class Emp
+{
+    String  name;
+    int sal,regno;
+    public Emp()
+    {
+        System.out.println("from default constructor");
+    }
+    public Emp(String name)
+    {
+        this.name=name;
+        System.out.println("name:"+ name);
+    }
+    public Emp(int regno,int sal)
+    {
+        this.regno=regno;
+        this.sal=sal;
+        System.out.println("reg no:"+ regno);
+        System.out.println("salary:"+sal);
+    }
+}
+___________________________________________________________
+OUTPUT
+
+from default constructor
+name:XYZ
+reg no:1002
+salary:250000
+----------------------------------------------------------------------------------------------------------------------------
+
+EXAMPLE FOR OVERRIDING
+
+class Main {
+    public static void main(String[] args) {
+        Manager m=new Manager();
+        m.Empname="ABC";
+        m.Manname="XYZ";
+        m.display();
+    }
+}
+class Emp
+{
+    String  Empname;
+    void display()
+    {
+        System.out.println("employee name:"+ Empname);
+    }
+}
+class Manager extends Emp
+{
+    String Manname;
+    void display()
+    {
+        System.out.println("employee name:"+ Empname);
+        System.out.println("Manager Name:"+ Manname);
+    }
+}
+___________________________________________________________
+OUTPUT
+
+employee name:ABC
+Manager Name:XYZ
+----------------------------------------------------------------------------------------------------------------------------
+EXAMPLE 
+
+class Main {
+    public static void main(String[] args) {
+        Manager m=new Manager();
+        m.Empname="ABC";
+        m.Manname="XYZ";
+        m.display();
+    }
+}
+class Emp
+{
+    String  Empname;
+    void display()
+    {
+        System.out.println("employee name:"+ Empname);
+    }
+}
+class Manager extends Emp
+{
+    String Manname;
+    @Override
+    void display()
+    {
+        super.display();
+        System.out.println("Manager Name:"+ Manname);
+    }
+}
+___________________________________________________________
+OUTPUT
+
+employee name:ABC
+Manager Name:XYZ
+----------------------------------------------------------------------------------------------------------------------------
+EXAMPLE FOR EMPLOYEE AND MANAGER NAME
+    
+class Main {
+    public static void main(String[] args) {
+        Manager m=new Manager("ABC","XYZ");
+    }
+}
+class Emp
+{
+    String name;
+    public Emp(String name)
+    {
+        this.name =name;
+    }
+}
+class Manager extends Emp
+{
+    String mname;
+    public Manager(String ename,String mname)
+    {
+        super(ename);
+        this.mname=mname;
+        System.out.println("employee name:"+name);
+        System.out.println("manager name:"+mname);
+    }
+}
+___________________________________________________________
+OUTPUT
+
+employee name:ABC
+manager name:XYZ
+----------------------------------------------------------------------------------------------------------------------------
+EXAMPLE FOR CLASS
+
+class Main
+    {
+        public static void main(String[] args)
+        {
+            A a=new A();
+            B b=new B();
+            C c=new C();
+            if(a instanceof A)
+            System.out.println("a is instance of A");
+            if(b instanceof B)
+            System.out.println("b is instance of B");
+            if(c instanceof C)
+            System.out.println("c is instance of C");
+            if(c instanceof A)
+            System.out.println("c is instance of A");
+            if(a instanceof C)
+            {
+                System.out.println("a is instance of C");
+            }
+            else
+            {
+                System.out.println("a can not be cast to C");
+            }
+            System.out.println();
+    }
+}
+class A {int i,j;}
+class B {int i,j;}
+class C extends A{int k;}
+___________________________________________________________
+OUTPUT
+
+a is instance of A
+b is instance of B
+c is instance of C
+c is instance of A
+a can not be cast to C
+----------------------------------------------------------------------------------------------------------------------------
+EXAMPLE FOR TEST CLASS
+
+class Main
+    {
+        public static void main(String[] args)
+        {
+           Test t=new Test();
+            System.out.println(t);
+    }
+}
+class Test
+{
+    public String toString()
+    {
+        String s=" This is from Test classsss";
+        return s;
+    }
+}
+___________________________________________________________
+OUTPUT
+
+This is from Test classsss
+----------------------------------------------------------------------------------------------------------------------------
+EXAMPLE
+
+class Main
+{
+    public static void main(String[] args)
+    {
+        int arr1[]={10,20,30,40,50};
+        int arr2[]=arr1;
+        int arr3[]=arr2.clone();
+        System.out.println("ref of arr1 :" + arr1);
+        System.out.println("ref of arr2 :" + arr2);
+        System.out.println("ref of arr3 :" + arr3);
+        System.out.println("");
+        for (int i1:arr1)
+            System.out.print(""+i1);
+        System.out.println("");
+        for (int i2:arr2)
+            System.out.print(""+i2);
+        System.out.println("");
+        for (int i3:arr3)
+            System.out.print(""+i3);
+    }
+}
+___________________________________________________________
+OUTPUT
+
+ref of arr1 :[I@8e0379d
+ref of arr2 :[I@8e0379d
+ref of arr3 :[I@341b80b2
+
+1020304050
+1020304050
+1020304050
+----------------------------------------------------------------------------------------------------------------------------
+EXAMPLE 
+
+class Main
+{
+    public static void main(String[] args)
+    {
+        int arr1[]={10,20,30,40,50};
+        int hold[]={100,90,80,70,60,50,40,30,20,10};
+        
+        System.arraycopy(arr1,0,hold,0,arr1.length);
+        
+        System.out.println("");
+        for (int i:hold)
+            System.out.print(""+i);
+    }
+}
+___________________________________________________________
+OUTPUT
+
+10 20 30 40 50 50 40 30 20 10
+----------------------------------------------------------------------------------------------------------------------------
+EXAMPLE
+
+class Main
+{
+    public static void main(String[] args)
+    {
+        int arr1[]={10,20,30,40,50};
+        int hold[]={100,90,80,70,60,50,40,30,20,10};
+        
+        System.arraycopy(arr1,0,hold,arr1.length,arr1.length);
+        
+        System.out.println(" ");
+        for (int i:hold)
+            System.out.print(" "+i);
+    }
+}
+___________________________________________________________
+OUTPUT
+
+100 90 80 70 60 10 20 30 40 50
+----------------------------------------------------------------------------------------------------------------------------
+355 LEEDCODE DESIGN TWITTER
+
+class Twitter {
+    class Tweet
+    { 
+    int id,time;
+    public Tweet(int id,int time)
+    {
+        this.id=id;
+        this.time=time;
+    }
+    }
+    class FeedNode
+    {
+        int userid,idx;
+        Tweet tweet;
+        public FeedNode(int userid,int idx,Tweet tweet)
+        {
+            this.userid=userid;
+            this.idx=idx;
+            this.tweet=tweet;
+        }
+    }
+    Map<Integer,List<Tweet>> tweets;
+    Map<Integer,Set<Integer>> following;
+    int time=0;
+    public Twitter() {
+        tweets=new HashMap<>();
+        following=new HashMap<>();        
+    }
+    
+    public void postTweet(int userId, int tweetId) {
+        tweets.putIfAbsent(userId,new ArrayList<>());
+        tweets.get(userId).add(new Tweet(tweetId,time++));
+    }
+public List<Integer> getNewsFeed(int userId) {
+        List<Integer> res=new ArrayList<>();
+        PriorityQueue<FeedNode> p1=new PriorityQueue<>(
+            (a,b)->b.tweet.time-a.tweet.time);
+            Set<Integer> users=new HashSet<>(following.getOrDefault(userId,new HashSet<>()));
+            users.add(userId);
+            for(int id:users)
+            {
+                List<Tweet> lst=tweets.get(id);
+                if(lst!=null && !lst.isEmpty())
+                {
+                    int idx=lst.size()-1;
+                    p1.offer(new FeedNode(id,idx,lst.get(idx)));
+                }
+            }
+            while(!p1.isEmpty() && res.size()<10)
+            {
+                FeedNode node=p1.poll();
+                res.add(node.tweet.id);
+
+                if(node.idx>0)
+                {
+                    int nextidx=node.idx-1;
+                    List<Tweet> lst=tweets.get(node.userid);
+                    p1.offer(new FeedNode(node.userid,nextidx,lst.get(nextidx)));
+                }
+            }
+            return res;
+       }
+    
+    public void follow(int followerId, int followeeId) {
+        following.putIfAbsent(followerId,new HashSet<>());
+        following.get(followerId).add(followeeId);
+    }
+    
+    public void unfollow(int followerId, int followeeId) {
+        if(following.containsKey(followerId))
+        {
+            following.get(followerId).remove(followeeId);
+        }
+    }
+}
+
+----------------------------------------------------------------------------------------------------------------------------
+
+981 LEEDCODE TIME BASED KEY-VALUE STORE
+
+class TimeMap
+{
+    HashMap<String,List<Pair>> map;
+    class Pair
+    {
+        String value;
+        int ts;
+        public Pair(String value,int ts)
+        {
+            this.value=value;
+            this.ts=ts;
+        }
+    }
+    public TimeMap() {
+        map=new HashMap<>();
+    }
+    
+    public void set(String key, String value, int timestamp) {
+        map.putIfAbsent(key,new ArrayList<>());
+        map.get(key).add(new Pair(value,timestamp));
+    }
+    
+    public String get(String key, int timestamp) {
+        if(!map.containsKey(key))return "";
+        List<Pair>lst=map.get(key);
+        int left=0,right=lst.size()-1;
+        String res="";
+        while(left<=right)
+        {
+            int mid=left+(right-left)/2;
+            if(lst.get(mid).ts <=timestamp)
+            {
+                res=lst.get(mid).value;
+                left=mid+1;
+            }
+            else
+            {
+            right=mid-1;
+            }
+        }
+        return res;
+    }
+}
+----------------------------------------------------------------------------------------------------------------------------
+
+1146 LEEDCODE SNAPSHOT ARRAY
+
+class SnapshotArray {
+List<int[]>[] his;
+int sid=0;
+    public SnapshotArray(int length) {
+        his=new ArrayList[length];
+        for(int i=0;i<length;i++)
+        {
+            his[i]=new ArrayList<>();
+            his[i].add(new int[]{0,0});
+        }
+    }
+    
+    public void set(int index, int val) {
+        List<int[]> lst=his[index];
+        if(lst.get(lst.size()-1)[0]==sid)
+        {
+            lst.get(lst.size()-1)[1]=val;
+        }
+        else
+        {
+            lst.add(new int[]{sid,val});
+        }
+    }
+
+    
+    public int snap() {
+        return sid++;
+    }
+    
+    public int get(int index, int snap_id) {
+         List<int[]> list=his[index];
+ int left=0, right=list.size()-1, res=0;
+         while(left<=right)
+        {
+            int mid=left+(right-left)/2;
+            if(list.get(mid)[0] <= snap_id)
+            {
+                res=list.get(mid)[1];
+                left=mid+1;
+            }
+            else
+            {
+                right=mid-1;
+            }
+        }
+        return res;
+    }
+}
+----------------------------------------------------------------------------------------------------------------------------
+
+
+
+
+
+
+
+
+
+
