@@ -1,0 +1,561 @@
+DAY 7 (14.12.26)
+#####################################################################
+
+EXAMPLE FOR ARRAY LIST
+
+import java.util.Scanner;
+import java.util.ArrayList;
+class Main {
+    public static void main(String[] args) {
+        Scanner sc=new Scanner(System.in);
+        ArrayList Ist=new ArrayList();
+        System.out.print("enter no:");
+        int no=sc.nextInt();
+        for(int i=1;i<=no;i++)
+        {
+            System.out.print("enter elements"+i+" : ");
+            Ist.add(sc.next());
+        }
+        for(Object o:Ist)
+            System.out.println(o.toString());
+    }
+}
+___________________________________________________________
+OUTPUT
+
+enter no:4
+enter elements1 : 30
+enter elements2 : 07
+enter elements3 : 2008
+enter elements4 : 715
+30
+07
+2008
+715
+----------------------------------------------------------------------------------------------------------------------------
+HASHSET 
+
+import java.util.Scanner;
+import java.util.HashSet;
+class Main {
+    public static void main(String[] args) {
+        Scanner sc=new Scanner(System.in);
+        HashSet Ist=new HashSet();
+        System.out.print("enter no:");
+        int no=sc.nextInt();
+        for(int i=1;i<=no;i++)
+        {
+            System.out.print("enter elements"+i+" : ");
+            Ist.add(sc.next());
+        }
+        for(Object o:Ist)
+            System.out.println(o.toString());
+    }
+}
+___________________________________________________________
+OUTPUT
+
+enter no:4
+enter elements1 : 1
+enter elements2 : 12
+enter elements3 : 35
+enter elements4 : 12
+1
+12
+35
+----------------------------------------------------------------------------------------------------------------------------217 LEEDCODE COINTAINS DUPLICATE
+
+
+class Solution {
+    public boolean containsDuplicate(int[] nums) {
+        HashSet<Integer>Ist=new HashSet<>();
+        for(int num:nums)
+        {
+            if(Ist.contains(num))
+            {
+                return true;
+            }
+            Ist.add(num);
+
+        }
+        return false;
+    }
+}
+----------------------------------------------------------------------------------------------------------------------------
+50 LEEDCODE POWER 
+
+
+class Solution
+    {
+        public double myPow(double x,int n)
+        {
+            long N=Math.abs((long)n);
+            double res=1.0;
+            while(N>0)
+                {
+                    if((N&1)==1)
+                    {
+                        res=res*x;
+                    }
+                    x*=x;
+                    N>>=1;
+                }
+            return n<0?1.0/res:res;
+        }
+    }
+----------------------------------------------------------------------------------------------------------------------------
+EXAMPLE
+
+import java.util.Scanner;
+import java.util.ArrayList;
+class Main
+{
+    public static void main(String args[])
+    {
+    Scanner sc=new Scanner(System.in);
+    ArrayList<Integer> Ist=new ArrayList<>();
+    System.out.print("Enter No: ");
+    int no=sc.nextInt();
+    for(int i = 1 ;i<=no;i++)
+    {
+        System.out.print("Enter Elements " + i + " : ");
+        Ist.add(sc.nextInt());
+    }
+    sc.nextInt();
+    ArrayList<String> Ist1=new ArrayList<>();
+    System.out.print("Enter No: ");
+    sc.nextInt();
+    for(int i = 1 ;i<=no;i++)
+    {
+        System.out.print("Enter Elements " + i + ": ");
+        Ist1.add(sc.next());
+    }
+    ArrayList obj=new ArrayList();
+    obj.add(Ist);
+    obj.add(Ist1);
+    for(Object o:obj)
+        {
+            System.out.println(o.toString());
+        }
+    }
+}
+___________________________________________________________
+OUTPUT
+
+Enter No: 3
+Enter Elements 1 : 53
+Enter Elements 2 : 56
+Enter Elements 3 : 67
+
+53
+Enter No: 53
+Enter Elements 1: 45
+Enter Elements 2: 45
+Enter Elements 3: 54
+[53, 56, 67]
+[45, 45, 54]
+----------------------------------------------------------------------------------------------------------------------------
+EXAMPLE COLLECTION
+
+import java.util.Scanner;
+import java.util.ArrayList;
+import java.util.Collections;
+class Main
+{
+    public static void main(String args[])
+    {
+        Scanner sc=new Scanner(System.in);
+        System.out.print("Enter No: ");
+        int no=sc.nextInt();
+        sc.nextInt();
+        sc.nextLine();
+        ArrayList<String> Ist1=new ArrayList<>();
+        for(int i = 1; i<=no;i++)
+        {
+            System.out.print("Enter Name " + i + ": ");
+            Ist1.add(sc.nextLine());
+        }
+        System.out.println("Students List: " +Ist1);
+        System.out.print("Enter name to remove: ");
+        Ist1.remove(sc.nextLine());
+        System.out.println("List after removed students: " + Ist1);
+        Collections. sort(Ist1);
+        System.out.println("List after Sorted students: " + Ist1);
+        Collections. reverse(Ist1);
+        System.out.println("List after reversed students: " + Ist1);
+        System.out.println("Total students: " + Ist1.size());
+        System.out.print("Enter index to get Student:");
+        int idx =sc.nextInt();
+        System.out.print("Search Strudent:" + Ist1.get(idx));
+    }
+}
+___________________________________________________________
+OUTPUT
+
+Enter No: 4
+3
+Enter Name 1: kamali
+Enter Name 2: chitra
+Enter Name 3: dharuuu
+Enter Name 4: baluu
+Students List: [kamali, chitra, dharuuu, baluu]
+Enter name to remove: chitra
+List after removed students: [kamali, dharuuu, baluu]
+List after Sorted students: [baluu, dharuuu, kamali]
+List after reversed students: [kamali, dharuuu, baluu]
+Total students: 3
+Enter index to get Student:0
+Search Strudent:kamali
+----------------------------------------------------------------------------------------------------------------------------
+EXAMPLE SHUFFLE
+
+import java.util.Scanner;
+import java.util.ArrayList;
+import java.util.Collections;
+class Main
+{
+    public static void main(String args[])
+    {
+    Scanner sc=new Scanner(System.in);
+    System.out.print("Enter No: ");
+        int no=sc.nextInt();
+        sc.nextInt();
+        sc.nextLine();
+        ArrayList<String> Ist1=new ArrayList<>();
+        for(int i = 1; i <= no ;i++)
+        {
+            System.out.print("Enter Name " + i + ": ");
+            Ist1.add(sc.nextLine());
+        }
+        System.out.println("Students List: " +Ist1);
+        for(int i = 1 ;i <= 5 ;i++)
+        {
+            Collections.shuffle(Ist1);
+            System.out.println("List after Shuffle: " + Ist1);
+        }
+    }
+}
+___________________________________________________________
+OUTPUT
+
+Enter No: 3
+2
+Enter Name 1: kamali
+Enter Name 2: bala
+Enter Name 3: dharuu
+Students List: [kamali, bala, dharuu]
+List after Shuffle: [dharuu, bala, kamali]
+List after Shuffle: [dharuu, kamali, bala]
+List after Shuffle: [bala, kamali, dharuu]
+List after Shuffle: [dharuu, bala, kamali]
+List after Shuffle: [bala, dharuu, kamali]
+----------------------------------------------------------------------------------------------------------------------------
+349 LEEDCODE  INTERSECTION OF TWO ARRAYS
+
+class Solution
+{
+    public int[] intersection(int[] nums1, int[] nums2)
+    {
+        HashSet<Integer> s1=new HashSet<>();
+        HashSet<Integer> s2=new HashSet<>(); 
+        for (int num:nums1)
+        s1.add(num);
+        for(int num:nums2)
+        {
+            if(s1.contains(num))
+            {
+                s2.add(num);
+            }
+        }
+        int[] res=new int[s2.size()];
+        int i=0;
+        for (int num:s2)
+        {
+            res[i++]=num;
+        }
+        return res;
+    }
+}
+----------------------------------------------------------------------------------------------------------------------------
+128 LEEDCODE LONGEST CONSECUTIVE SEQUENCE
+
+class Solution {
+    public int longestConsecutive(int[] nums) {
+        HashSet<Integer> set=new HashSet<>();
+        for(int num:nums)
+        set.add(num);
+        int lst=0;
+        for(int num:set)
+        {
+            if(!set.contains(num-1))
+            {
+                int cnt=1;
+                int cur=num;
+                while(set.contains(cur+1))
+                {
+                    cur++;
+                    cnt++;
+
+                }
+                lst=Math.max(lst,cnt);
+            }
+        }
+        return lst;
+    }
+}
+----------------------------------------------------------------------------------------------------------------------------
+EXAMPLE SORT AND REVERSE 
+
+import java.util.ArrayList;
+import java.util.Scanner;
+import java.util.Collections;
+import java.util.Arrays;
+class Main
+{
+public static void main(String args[])
+{
+Scanner sc=new Scanner(System.in);
+String[] s={"CC","BB","AA","DD","EE"};
+ArrayList<String> Ist=new ArrayList<>(Arrays.asList(s)); 
+Collections.sort(Ist);
+System.out.println("List after Shuffle: " + Ist);
+Collections.reverse(Ist);
+System.out.println("List after Sort: "+Ist);
+}
+}
+___________________________________________________________
+OUTPUT
+
+List after Shuffle: [AA, BB, CC, DD, EE]
+List after Sort: [EE, DD, CC, BB, AA]
+
+----------------------------------------------------------------------------------------------------------------------------
+EXAMPLE
+
+import java.util.Arrays;
+import java.util.Scanner;
+import java.util.ArrayList;
+import java.util.Collection;
+class Main
+{
+    public static void main(String args[])
+    {
+        Scanner sc=new Scanner(System.in);
+        ArrayList<String> Ist=new ArrayList<>();
+        Ist.add("AA");
+        Ist.add("BB");
+        Ist.add("CC");
+        Ist.add("DD");
+        String[] arr = new String[Ist.size()];
+        Ist.toArray(arr); 
+        String[] s={"CC","ВВ", "AA","DD", "EE"};
+        for(String a:arr)
+            System.out.println("Name: " +a);
+    }
+}
+___________________________________________________________
+OUTPUT
+
+Name: AA
+Name: BB
+Name: CC
+Name: DD
+
+----------------------------------------------------------------------------------------------------------------------------
+EXAMPLE HASHMAP
+
+import java.util.HashMap;
+import java.util.Scanner;
+class Main
+{
+    public static void main(String args[])
+    {
+        Scanner sc=new Scanner(System.in);
+        HashMap<Integer, String> stu=new HashMap<>();
+        stu.put(4001,"ARULNEETHI");
+        stu.put(4002,"AGHIL SIVASAMY");
+        stu.put(4004,"ASHWIN");
+        stu.put(4005,"BAVATHARSHINI");
+        stu.put(4006,"BHARATHISHANMUGAM");
+        System.out.println("Student Details: "+stu);
+        System.out.println("Student Keys: "+stu.keySet());
+        System.out.println("Student Values: "+stu.values());
+        System.out.println("Contains Reg No:"+stu.containsKey(4004));
+    }
+}
+___________________________________________________________
+OUTPUT
+
+Student Details: {4001=ARULNEETHI, 4002=AGHIL SIVASAMY, 4004=ASHWIN, 4005=BAVATHARSHINI, 4006=BHARATHISHANMUGAM}
+Student Keys: [4001, 4002, 4004, 4005, 4006]
+Student Values: [ARULNEETHI, AGHIL SIVASAMY, ASHWIN, BAVATHARSHINI, BHARATHISHANMUGAM]
+Contains Reg No:true
+----------------------------------------------------------------------------------------------------------------------------
+1 LEEDCODE TWO SUM
+
+class Solution {
+    public int[] twoSum(int[] nums, int target) {
+         HashMap<Integer, Integer> map=new HashMap<>();
+         for(int i=0;i<nums.length;i++)
+         {
+            int r=target-nums[i];
+            if(map.containsKey(r))
+            {
+                return new int[]{map.get(r),i};
+            }
+            map.put(nums[i],i);
+         }
+         return new int[]{};
+    }
+}
+----------------------------------------------------------------------------------------------------------------------------
+242 LEEDCODE VALID ANAGRAM
+
+class Solution {
+    public boolean isAnagram(String s, String t) {
+        if(s.length()!=t.length())
+            return false;
+        char[] s1=s.toCharArray();
+        char[] t1=t.toCharArray();
+        Arrays.sort(s1);
+        Arrays.sort(t1);
+        return Arrays.equals(s1,t1);
+    }
+}
+----------------------------------------------------------------------------------------------------------------------------
+49 LEEDCODE GROUP ANAGRAM 
+
+class Solution {
+    public List<List<String>> groupAnagrams(String[] strs) {
+        HashMap<String,List<String>>map =new HashMap<>();
+        for(String w:strs)
+        {
+            char[] ch=w.toCharArray();
+            Arrays.sort(ch);
+            String key=new String(ch);
+            map.putIfAbsent(key,new ArrayList<>());
+            map.get(key).add(w);
+        }
+        return new ArrayList<>(map.values());
+    }
+}
+----------------------------------------------------------------------------------------------------------------------------
+EXAMPLE NAME LIST 
+
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Scanner;
+class Main
+{
+    public static void main(String args[])
+    {
+        Scanner sc=new Scanner(System.in);
+        List<String> csbs=new ArrayList<>();
+        csbs.add("VIDHYA VARSINI A");
+        csbs.add("VIDUL S");
+        csbs.add("VISHNU KARTHIKEYAN G");
+        csbs.add("VISITHRA R");
+        csbs.add("RAHUL D L");
+        List<String> ece=new ArrayList<>();
+        ece.add("BAAVANA SREE K S");
+        ece.add("BALA CHITRA V");
+        ece.add("DANUSHREE S");
+        ece.add("DHARANI N");
+        ece.add("DHARSHANA K G");
+        System.out.println("CSBS List: "+csbs); System.out.println("ECE List: "+ece); List<List<String>> dept=new ArrayList<>();
+        dept.add(csbs);
+        dept.add(ece);
+        System.out.println("All List: " +dept);
+    }
+}
+
+___________________________________________________________
+OUTPUT
+
+CSBS List: [VIDHYA VARSINI A, VIDUL S, VISHNU KARTHIKEYAN G, VISITHRA R, RAHUL D L]
+ECE List: [BAAVANA SREE K S, BALA CHITRA V, DANUSHREE S, DHARANI N, DHARSHANA K G]
+All List: [[VIDHYA VARSINI A, VIDUL S, VISHNU KARTHIKEYAN G, VISITHRA R, RAHUL D L], [BAAVANA SREE K S, BALA CHITRA V, DANUSHREE S, DHARANI N, DHARSHANA K G]]
+
+----------------------------------------------------------------------------------------------------------------------------
+EXAMPLE 1ST ADD AND LAST ADD
+
+import java.util.LinkedList;
+import java.util.List;
+import java.util.Scanner;
+class Main
+{
+public static void main(String args[])
+{
+Scanner sc=new Scanner(System.in);
+LinkedList<String> stu=new LinkedList<>();
+stu.add("VIDHYA VARSINI A");
+stu.add("VIDUL S");
+stu.add("VISHNU KARTHIKEYAN G");
+stu.add("VISITHRA R");
+stu.add("RAHUL D L");
+System.out.println("All List: "+stu);
+stu.addFirst("VENUS J");
+stu.addLast("KAMALINI V");
+System.out.println("All List: "+stu);
+}
+}
+
+___________________________________________________________
+OUTPUT
+
+All List: [VIDHYA VARSINI A, VIDUL S, VISHNU KARTHIKEYAN G, VISITHRA R, RAHUL D L]
+All List: [VENUS J, VIDHYA VARSINI A, VIDUL S, VISHNU KARTHIKEYAN G, VISITHRA R, RAHUL D L, KAMALINI V]
+
+----------------------------------------------------------------------------------------------------------------------------
+1047  REMOVE ALL ADJECENT DUPLICATES IN STRING
+
+class Solution
+{
+    public String removeDuplicates(String s)
+    {
+        ArrayDeque<Character>ad=new ArrayDeque<>();
+        for(int i=0;i<s.length();i++)
+        {
+            char ch=s.charAt(i);
+            if(!ad.isEmpty()&& ad.peek()==ch)
+            {
+                ad.pop();
+            }
+            else
+            {
+                ad.push(ch);
+            }
+        }
+    StringBuilder res=new StringBuilder();
+    while(!ad.isEmpty())
+        res.append(ad.removeLast());
+    return res.toString();
+    }
+}
+----------------------------------------------------------------------------------------------------------------------------
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
