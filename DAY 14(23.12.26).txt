@@ -1,0 +1,321 @@
+DAY 14(23.12.26)
+#######################################
+
+2336 LEEDCODE SMALLEST NUMBER  IN INFINITE SET
+
+class SmallestInfiniteSet {
+    private boolean[] removed = new boolean[1005];
+
+    public int popSmallest() {
+        for (int i = 1; i < 1005; i++) {
+            if (!removed[i]) {
+                removed[i] = true; 
+                return i;          
+            }
+        }
+        return -1;
+    }
+
+    public void addBack(int num) {
+        removed[num] = false; 
+    }
+}
+----------------------------------------------------------------------------------------------------------------------------
+1656 LEEDCODE DESIGN AN ORDERED STREAM
+
+class OrderedStream {
+    private String[] stream;
+    private int ptr;
+
+    public OrderedStream(int n) {
+        stream = new String[n + 1];
+        ptr = 1;
+    }
+    
+    public List<String> insert(int idKey, String value) {
+        stream[idKey] = value;
+        List<String> chunk = new ArrayList<>();
+        while (ptr < stream.length && stream[ptr] != null) {
+            chunk.add(stream[ptr]);
+            ptr++;
+        }
+        
+        return chunk;
+    }
+}
+----------------------------------------------------------------------------------------------------------------------------
+134 LEEDCODE GAS STATION
+
+class Solution {
+    public int canCompleteCircuit(int[] gas, int[] cost) {
+        int totalSurplus = 0;
+        int currentTank = 0;
+        int startStation = 0;
+
+        for (int i = 0; i < gas.length; i++) {
+            int netGas = gas[i] - cost[i];
+            totalSurplus += netGas;
+            currentTank += netGas;
+
+            if (currentTank < 0) {
+                startStation = i + 1;
+                currentTank = 0;
+            }
+        }
+
+        return totalSurplus >= 0 ? startStation : -1;
+    }
+}
+----------------------------------------------------------------------------------------------------------------------------
+
+EXAMPLE for only number 
+
+class Main {
+    public static void main(String[] args) {
+        String s="123A45";
+        if(s.matches("[0-9]+"))
+            System.out.println("only number");
+        else 
+        {
+             System.out.println("Contain characters or Symbols");
+        }
+    }
+}
+___________________________________________________________
+OUTPUT
+
+Contain characters or Symbols
+
+----------------------------------------------------------------------------------------------------------------------------
+
+EXAMPLE for only character
+
+class Main {
+    public static void main(String[] args) {
+        String s="Ngp";
+        if(s.matches("[a-zA-Z]+"))
+            System.out.println("only Character");
+        else 
+        {
+             System.out.println("INVALID");
+        }
+    }
+}
+___________________________________________________________
+OUTPUT
+
+only Character
+----------------------------------------------------------------------------------------------------------------------------
+EXAMPLE FOR VALID MOBILE NUMBER
+
+class Main {
+    public static void main(String[] args) {
+        String s="9123456789";
+        if(s.matches("[0-9]{10}"))
+            System.out.println("VALID MOBILE NUMBER");
+        else 
+        {
+             System.out.println("INVALID MOBILE NUMBER");
+        }
+    }
+}
+___________________________________________________________
+OUTPUT
+
+VALID MOBILE NUMBER
+----------------------------------------------------------------------------------------------------------------------------
+EXAMPLE FOR PASSWORD
+
+class Main {
+    public static void main(String[] args) {
+        String pass="Ngp12345";
+        String pattern="^(?=.*[a-z])(?=.*[A-Z])(?=.*\\d).{8,}$";
+        if(pass.matches(pattern))
+            System.out.println("VALID PASSWORD");
+        else 
+        {
+             System.out.println("INVALID PASSWORD");
+        }
+    }
+}
+___________________________________________________________
+OUTPUT
+
+VALID PASSWORD
+----------------------------------------------------------------------------------------------------------------------------
+65 LEEDCODE VALID NUMBER 
+
+class Solution {
+    public boolean isNumber(String s) {
+        return s.matches("[+-]?((\\d+(\\.\\d*)?)|(\\.\\d+))([eE][+-]?\\d+)?");
+    }
+}
+----------------------------------------------------------------------------------------------------------------------------
+EXAMPLE FOR TRAFFIC LIGTH IN ENUM (C PROGRAMMING)
+
+#include <stdio.h>
+
+// Define the enum
+enum TrafficLight {
+    RED,    // 0
+    YELLOW, // 1
+    GREEN ,
+    BLUE// 2
+};
+
+int main() {
+    enum TrafficLight signal = BLUE;
+
+    if (signal == BLUE) {
+        printf("Go! (Value: %d)\n", signal);
+    }
+
+    return 0;
+}
+___________________________________________________________
+OUTPUT
+
+Go! (Value: 3)
+----------------------------------------------------------------------------------------------------------------------------
+EXAMPLE FOR ENUM IN JAVA
+
+class Main
+{
+    public static void main(String[] args)
+    {
+        OrderStatus s=OrderStatus.SHIPPED;
+        switch(s)
+        {
+            case PLACED:
+            System.out.println("Order Placed:"+ s.getValue());
+            break;
+            case SHIPPED:
+            System.out.println("Order shipped:"+ s.getValue());
+            break;
+            case DELIVERED:
+            System.out.println("Order delivered:"+ s.getValue());
+            break;
+            case CANCELLED:
+            System.out.println("Order cancelled:"+ s.getValue());
+            break;
+        }
+    }
+}
+enum OrderStatus
+{
+    PLACED(101),SHIPPED(102),DELIVERED(103),CANCELLED(104);
+    int value;
+    OrderStatus(int value)
+    {
+        this.value=value;
+    }
+    int getValue()
+    {
+        return value;
+    }
+}
+___________________________________________________________
+OUTPUT
+
+Order shipped:102
+----------------------------------------------------------------------------------------------------------------------------
+EXAMPLE FOR INFILE AND OUTFILE
+
+import java.io.*;
+class Main
+{
+    public static void main(String args[])
+    {
+        File inFile=new File("Stu.txt");
+        File outFile=new File("darshan.txt");
+        try
+        {
+            FileReader ins=new FileReader(inFile);
+            FileWriter outs=new FileWriter(outFile);
+            int ch;
+            while((ch=ins.read())!= -1)
+            {
+                outs.write((char)ch + "*");
+            }
+            ins.close();
+            outs.close();
+        }
+        catch(Exception ex)
+        {
+        System.out.println("Done");
+        }
+    }
+}
+___________________________________________________________
+OUTPUT
+
+Done
+----------------------------------------------------------------------------------------------------------------------------
+EXAMPLE FOR NAME LIST 
+
+import java.io.*;
+class Main
+{
+    public static void main(String args[])
+    {
+        try
+        {
+            FileInputStream inFile=new FileInputStream("Stu.txt");
+            int ch;
+            while((ch=inFile.read())!= -1)
+            {
+                System.out.print((char)ch );
+            }
+            inFile.close();
+        }
+        catch(Exception ex)
+        {}
+        System.out.println("Done");
+        
+    }
+}
+___________________________________________________________
+OUTPUT
+
+A ARULNEETHI
+AGHIL SIVASAMY
+ASHWIN S
+BAVATHARSHINI R
+BHARATHISHANMUGAM K
+CLIFFORD JOYSON L
+DARSHAN K
+DEEPAK KUMAR T
+DHAKSHATHA S
+DHANU SHREE K S
+DHANUSRI T
+DHANYASRI R
+DIVYA THANUSYA V
+FIVISH STAR F
+GOBIKA SREE M
+HARINI M
+HARINISREE S
+HARITHRA K
+HASHIL RAHMAN A
+----------------------------------------------------------------------------------------------------------------------------
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
