@@ -1,0 +1,221 @@
+DAY 15 (24.12.26)
+###########################################
+
+PROJECT 
+
+*******************************************************************************
+MAIN.JAVA
+
+import java.util.Scanner;
+
+public class Main {
+
+    public static void main(String[] args) {
+
+        Scanner sc = new Scanner(System.in);
+
+        OrderManager manager = new OrderManager();
+
+        int choice;
+
+        do {
+
+            System.out.println("\n==================================");
+            System.out.println("       ORDERLY - ORDER SYSTEM");
+            System.out.println("==================================");
+            System.out.println("1. Create Customer Order");
+            System.out.println("2. View Order History");
+            System.out.println("3. Update Order Status");
+            System.out.println("4. Cancel Order");
+            System.out.println("5. Exit");
+            System.out.println("==================================");
+
+            System.out.print("Enter your choice: ");
+            choice = sc.nextInt();
+            sc.nextLine();
+
+            switch (choice) {
+
+                case 1:
+
+                    System.out.print("Enter Customer Name: ");
+                    String customer = sc.nextLine();
+
+                    System.out.print("Enter Product Name: ");
+                    String product = sc.nextLine();
+
+                    System.out.print("Enter Quantity: ");
+                    int quantity = sc.nextInt();
+
+                    System.out.print("Enter Total Amount: ");
+                    double amount = sc.nextDouble();
+
+                    if (quantity <= 0 || amount <= 0) {
+                        System.out.println("Invalid quantity or amount.");
+                        break;
+                    }
+
+                    manager.createOrder(customer, product, quantity, amount);
+                    break;
+
+                case 2:
+
+                    manager.viewOrders();
+                    break;
+
+                case 3:
+
+                    System.out.print("Enter Order ID: ");
+                    int updateId = sc.nextInt();
+
+                    System.out.println("Available Status:");
+                    System.out.println("1. PROCESSING");
+                    System.out.println("2. SHIPPED");
+                    System.out.println("3. DELIVERED");
+
+                    System.out.print("Select Status: ");
+                    int statusChoice = sc.nextInt();
+
+                    OrderStatus status = null;
+
+                    switch (statusChoice) {
+                        case 1:
+                            status = OrderStatus.PROCESSING;
+                            break;
+
+                        case 2:
+                            status = OrderStatus.SHIPPED;
+                            break;
+
+                        case 3:
+                            status = OrderStatus.DELIVERED;
+                            break;
+
+                        default:
+                            System.out.println("Invalid status choice.");
+                    }
+
+                    if (status != null) {
+                        manager.updateStatus(updateId, status);
+                    }
+
+                    break;
+
+                case 4:
+
+                    System.out.print("Enter Order ID to cancel: ");
+                    int cancelId = sc.nextInt();
+
+                    manager.cancelOrder(cancelId);
+                    break;
+
+                case 5:
+
+                    System.out.println("Thank you for using Orderly!");
+                    break;
+
+                default:
+
+                    System.out.println("Invalid choice. Try again.");
+            }
+
+        } while (choice != 5);
+
+        sc.close();
+    }
+}
+*******************************************************************************
+ORDERMANAGER.JAVA
+
+import java.util.ArrayList;
+
+public class OrderManager {
+
+    private ArrayList<CustomerOrder> orders = new ArrayList<>();
+
+    private int nextOrderId = 1001;
+
+    public void createOrder(String customerName, String productName,
+                            int quantity, double amount) {
+
+        CustomerOrder order = new CustomerOrder(
+            nextOrderId++, customerName, productName, quantity, amount
+        );
+
+        orders.add(order);
+
+        System.out.println("\nOrder created successfully!");
+        System.out.println("Your Order ID: " + order.getOrderId());
+    }
+
+    public void viewOrders() {
+
+        if (orders.isEmpty()) {
+            System.out.println("\nNo orders found.");
+            return;
+        }
+
+        System.out.println("\n========== ORDER HISTORY ==========");
+
+        for (CustomerOrder order : orders) {
+            order.displayOrder();
+        }
+    }
+
+    public void updateStatus(int orderId, OrderStatus status) {
+
+        for (CustomerOrder order : orders) {
+
+            if (order.getOrderId() == orderId) {
+
+                if (order.getStatus() == OrderStatus.CANCELLED ||
+                    order.getStatus() == OrderStatus.DELIVERED) {
+                    System.out.println("Cannot update this order.");
+                    return;
+                }
+
+                order.setStatus(status);
+
+                System.out.println("Order status updated successfully!");
+                return;
+            }
+        }
+
+        System.out.println("Order ID not found.");
+    }
+
+    public void cancelOrder(int orderId) {
+
+        for (CustomerOrder order : orders) {
+
+            if (order.getOrderId() == orderId) {
+
+                if (order.getStatus() == OrderStatus.SHIPPED ||
+                    order.getStatus() == OrderStatus.DELIVERED ||
+                    order.getStatus() == OrderStatus.CANCELLED) {
+
+                    System.out.println("This order cannot be cancelled.");
+                    return;
+                }
+
+                order.setStatus(OrderStatus.CANCELLED);
+
+                System.out.println("Order cancelled successfully!");
+                return;
+            }
+        }
+
+        System.out.println("Order ID not found.");
+    }
+}
+*******************************************************************************
+ORDERSTATUS.JAVA
+
+public enum OrderStatus {
+    PLACED,
+    PROCESSING,
+    SHIPPED,
+    DELIVERED,
+    CANCELLED
+}
+*******************************************************************************
