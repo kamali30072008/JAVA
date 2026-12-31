@@ -1,0 +1,304 @@
+DAY 18(30.12.26)
+
+#############################################
+
+125 LEEDCODE VALID PALINDROME
+
+class Solution {
+    public boolean isPalindrome(String s) {
+        int left = 0;
+        int right = s.length() - 1;
+
+        while (left < right) {
+            if (!Character.isLetterOrDigit(s.charAt(left))) {
+                left++;
+            } else if (!Character.isLetterOrDigit(s.charAt(right))) {
+                right--;
+            } else {
+                if (Character.toLowerCase(s.charAt(left)) != Character.toLowerCase(s.charAt(right))) {
+                    return false;
+                }
+                left++;
+                right--;
+            }
+        }
+
+        return true;
+    }
+}
+----------------------------------------------------------------------------------------------------------------------------
+
+165 LEEDCODE COMPARE VERSION NUMBERS
+
+class Solution {
+    public int compareVersion(String version1, String version2) {
+        String[] v1 = version1.split("\\.");
+        String[] v2 = version2.split("\\.");
+        
+        int len = Math.max(v1.length, v2.length);
+        
+        for (int i = 0; i < len; i++) {
+            int num1 = (i < v1.length) ? Integer.parseInt(v1[i]) : 0;
+            int num2 = (i < v2.length) ? Integer.parseInt(v2[i]) : 0;
+            
+            int res = Integer.compare(num1, num2);
+            if (res != 0) return res;
+        }
+        
+        return 0;
+    }
+}
+----------------------------------------------------------------------------------------------------------------------------
+
+189 LEEDCODE ROTATE ARRAY 
+
+class Solution {
+    public void rotate(int[] nums, int k) {
+        int n = nums.length;
+        k %= n;
+        
+        reverse(nums, 0, n - 1);
+        reverse(nums, 0, k - 1);
+        reverse(nums, k, n - 1);
+    }
+
+    private void reverse(int[] nums, int start, int end) {
+        while (start < end) {
+            int temp = nums[start];
+            nums[start] = nums[end];
+            nums[end] = temp;
+            start++;
+            end--;
+        }
+    }
+}
+----------------------------------------------------------------------------------------------------------------------------
+EXAMPLE 
+
+public class Main
+{
+    public static int sumNums(int n)
+    {
+        if(n==0)
+            return 0;
+        return n+sumNums(n-1);
+    }
+    public static void main(String[] args)
+    {
+        System.out.println("Sum of Natural Numbers:" + sumNums(5));
+    }
+}
+___________________________________________________________
+OUTPUT
+
+Sum of Natural Numbers:15
+----------------------------------------------------------------------------------------------------------------------------
+EXAMPLE 
+
+public class Main
+{
+    public static int fact(int n)
+    {
+        if(n==1)
+            return 1;
+        return n*fact(n-1);
+    }
+    public static void main(String[] args)
+    {
+        System.out.println("Factorial Value:" +fact(4));
+    }
+}___________________________________________________________
+OUTPUT
+
+Factorial Value:24
+----------------------------------------------------------------------------------------------------------------------------
+PRINT NUMBERS IN DESCENDING ORDER 
+
+public class Main
+{
+    public static void print(int n)
+    {
+        if(n==0)
+            return;
+        System.out.print(n + " ");
+        print(n-1);
+    }
+    public static void main(String[] args)
+    {
+        print(10);
+    }
+}
+___________________________________________________________
+OUTPUT
+
+10 9 8 7 6 5 4 3 2 1 
+----------------------------------------------------------------------------------------------------------------------------
+EXAMPLE FOR PALINDROME 
+
+public class Main
+{
+    public static boolean isPalindrome(String s,int left,int right)
+    {
+        if(left>=right)
+            return true;
+        if (s.charAt(left)!=s.charAt(right)) return false;
+        return isPalindrome(s,left+1,right-1);
+    }
+    public static void main(String[] args)
+    {
+        String s="LIRIL";
+        System.out.println(isPalindrome(s,0,s.length()-1));
+    }
+}
+___________________________________________________________
+OUTPUT
+
+true
+----------------------------------------------------------------------------------------------------------------------------
+394 LEEDCODE DECODE STRING 
+
+class Solution {
+    int idx=0;
+    public String decode(String s) {
+     StringBuilder res=new StringBuilder();
+     while(idx<s.length() && s.charAt( idx)!=']')
+     {
+        int cnt=0;
+        char ch=s.charAt(idx);
+        if(Character.isDigit(ch))  
+        {
+        cnt=0;
+        while(idx<s.length() && Character.isDigit(s.charAt(idx)))
+        {
+           cnt=cnt*10+(s.charAt(idx)-'0');
+           idx++; 
+        }
+        idx++;  //to ignore[
+        String de=decode(s);
+        idx++; //to ignore ]
+        for(int i=0;i<cnt;i++)
+        res.append(de);
+        }
+        else 
+        {
+            res.append(ch);
+            idx++;
+        }
+     } 
+     return res.toString();
+    }
+     public String decodeString(String s) {
+    return decode(s);
+     }
+}    
+----------------------------------------------------------------------------------------------------------------------------
+390 LEEDCODE ELIMINATION GAME
+
+class Solution
+{
+    static int eliminate (int n, boolean left)
+    {
+        if(n==1) return 1; 
+        int res=2*eliminate(n/2,!left); 
+        if(!left&&n%2==0) res=res-1;
+        return res;
+    }
+    public int lastRemaining(int n)
+    {
+        return eliminate(n,true);
+    }
+}
+----------------------------------------------------------------------------------------------------------------------------
+233 LEEDCODE NUMBER OF DIGIT ONE
+
+class Solution {
+    int count(int n,long idx)
+    {
+        if(idx>n) return 0;
+        long h=n/(idx*10);
+        long l=n%idx;
+        long cur=(n/idx)%10;
+        long res;
+        if(cur==0) res=h*idx;
+        else if(cur==1) res=h*idx+l+1;
+        else res=(h+1)*idx;
+        return(int)(res+count(n,idx*10));
+    }
+    public int countDigitOne(int n) {
+        return count(n,1);
+    }
+}
+----------------------------------------------------------------------------------------------------------------------------
+779 LEECODE K-th SYMBOL IN GRAMMAR
+
+class Solution {
+    public int kthGrammar(int n, int k) {
+        if(n==1) return 0;
+        int p=(int)Math.pow(2,n-2);
+        if(k<=p)
+        return kthGrammar(n-1,k);
+        else
+           return 1- kthGrammar(n-1,k-p);
+    }
+}
+----------------------------------------------------------------------------------------------------------------------------
+2094 LEEDCODE FINDING 3-DIGIT EVEN NUMDERS
+
+class Solution
+{
+    TreeSet<Integer> set=new TreeSet<>();
+    void generate (int[] arr,int num,int cnt,int i,int j)
+    {
+        if(cnt==3)
+        {
+            if(num%2==0)   set.add(num);
+            return;
+        }
+        for(int k=0;k<arr.length;k++)
+        {
+            if(cnt==0 && arr[k]==0)  continue;
+            if(cnt==2 && arr[k]%2!=0)  continue;
+            if(cnt==1 && k==i)  continue;
+            if(cnt==2 && (k==i || k==j))  continue;
+            if(cnt ==1 )
+            generate(arr,num*10 + arr[k],cnt + 1,i,k);
+            else if(cnt ==0)
+            generate(arr,num*10 + arr[k],cnt + 1,k,j);
+            else
+            generate(arr,num*10 + arr[k],cnt + 1,i,j);
+        }
+    }
+    public int[] findEvenNumbers(int[] digits) {
+        generate (digits,0,0,0,0);
+        return
+        set.stream().mapToInt(Integer::intValue).toArray();
+    }
+}
+----------------------------------------------------------------------------------------------------------------------------
+1922 LEEDCODE COUNT GOOD NUMBERS
+
+class Solution
+{
+    static int mod=(int)1e9+7; 
+    public static long pow(long a,long b)
+    {
+        if(b==0) return 1;
+        long temp= pow(a,b/2);
+        if(b%2==0) return (temp*temp)%mod;
+        else return (a*temp*temp)%mod;
+    }
+    public int countGoodNumbers (long n)
+    {
+        long even=(n+1)/2, odd=n/2;
+        long a=pow(4,odd)%mod;
+        long b=pow(5,even)%mod;
+        return (int)((a*b)%mod);
+    }
+}
+----------------------------------------------------------------------------------------------------------------------------
+
+
+
+
+
+
